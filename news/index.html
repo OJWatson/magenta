@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">magenta</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.5.1</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.5.2</span>
       </span>
     </div>
 
@@ -84,6 +84,10 @@
       <small>Source: <a href="https://github.com/OJWatson/magenta/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.5.2" id="magenta-152">magenta 1.5.2<a class="anchor" aria-label="anchor" href="#magenta-152"></a></h2>
+<ul><li>Severe cases are drawn: each new infection is severe with probability theta, as in malariasimulation, in place of logging the expected number (the sum of theta). The mean is unchanged but <code>Severe</code> and <code>Severe_05</code> now carry the run-to-run noise of real counts, and the extra draw changes the random stream, so runs with the same seed give different outputs from 1.5.1.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="1.5.1" id="magenta-151">magenta 1.5.1<a class="anchor" aria-label="anchor" href="#magenta-151"></a></h2>
 <ul><li>Mutation under treatment no longer reads past the end of a drug’s resistance loci, and the loci are sorted before use, so the treated mutation rate only ever applies at the drug’s own loci.</li>
