@@ -224,6 +224,7 @@ public:
   // Housekeeping parameters
   bool g_h_quiet_print;
   bool g_h_quiet_test_print;
+  std::vector<int> g_age_band_breaks; // lower age (days) of each age band in the by age loggers, last band open
   
   // Default Constructor
   Parameters();

@@ -8,16 +8,28 @@
 #' @param cluster Boolean for simulation being on cluster. Default = TRUE
 #' @param clear_up Boolean for whether to clear up the memory used by the 
 #'   simulation. Default = TRUE
+#' @param age_band_breaks Numeric vector of the lower ages (years) of the age
+#'   bands used by the by age loggers (\code{Infections_by_age},
+#'   \code{Clinical_by_age}, \code{Severe_by_age}, \code{Treated_by_age} and
+#'   \code{N_by_age}). Starts at 0 and the last band is open. 
+#'   Default = \code{c(0, 1, 2, 5, 10, 15, 20, 40)}
 
 housekeeping_list_create <- function(quiet = TRUE,
                                      quiet_test = TRUE,
                                      cluster = FALSE,
-                                     clear_up = TRUE) {
+                                     clear_up = TRUE,
+                                     age_band_breaks = c(0, 1, 2, 5, 10, 15, 20, 40)) {
+  
+  if (!is.numeric(age_band_breaks) || age_band_breaks[1] != 0 ||
+      is.unsorted(age_band_breaks, strictly = TRUE)) {
+    stop("age_band_breaks must be increasing and start at 0")
+  }
   
   l <- list("quiet_print" = quiet,
             "quiet_test_print" = quiet_test,
             "cluster" = cluster,
-            "clear_up" = clear_up)
+            "clear_up" = clear_up,
+            "age_band_breaks" = age_band_breaks)
   
   return(l)
   

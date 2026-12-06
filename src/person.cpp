@@ -1249,6 +1249,7 @@ void Person::seek_nmf_treatment(const Parameters &parameters){
           
           // then trigger treatment
           m_infection_state = TREATED;
+          m_treated_today = true;
           schedule_m_day_of_InfectionStatus_change(parameters);
           
           // If they were already drawn to receive a drug in the last 15 days then it will still be that drug
@@ -1275,6 +1276,7 @@ void Person::seek_nmf_treatment(const Parameters &parameters){
         
         // then trigger treatment
         m_infection_state = TREATED;
+        m_treated_today = true;
         schedule_m_day_of_InfectionStatus_change(parameters);
         
         // If they were already drawn to receive a drug in the last 15 days then it will still be that drug
@@ -1514,6 +1516,7 @@ void Person::event_handle(const Parameters &parameters) {
         // Only infections boost ICA, ID and IVA, as in malariasimulation. Draw whether today's
         // infection is severe first, using IVA before today's boost
         update_immunities_to_today(parameters);
+        m_infection_today = true;
         m_severe_case_today = rbernoulli1(severe_probability(m_person_age, m_IVA, m_IVM, parameters));
         boost_infection_immunity(parameters);
         
@@ -1526,6 +1529,7 @@ void Person::event_handle(const Parameters &parameters) {
         } 
         if (m_infection_state == TREATED){
           m_day_last_treated = parameters.g_current_time;
+          m_treated_today = true;
         } 
         
         // a new clinical case today
@@ -1655,9 +1659,11 @@ double Person::update(Parameters &parameters)
   // reset this now so we know who has gone to be treated
   m_treatment_outcome = NOT_CLINICAL;
   
-  // reset today's clinical and severe cases, which are set when infections start
+  // reset today's infections, clinical and severe cases and treatments, which are set when they happen
+  m_infection_today = false;
   m_clinical_case_today = false;
   m_severe_case_today = false;
+  m_treated_today = false;
   
   // Handle any events that are happening today
   if (m_day_of_next_event == parameters.g_current_time || m_person_age >= parameters.g_max_age) {

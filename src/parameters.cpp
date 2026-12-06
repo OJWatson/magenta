@@ -135,6 +135,7 @@ Parameters::Parameters() {
   // housekeeping parameters
   g_h_quiet_print = false;
   g_h_quiet_test_print = false;
+  g_age_band_breaks = {0, 365, 730, 1825, 3650, 5475, 7300, 14600};
   
   // barcode drug related parameters
   g_resistance_flag = false;

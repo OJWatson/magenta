@@ -144,6 +144,8 @@ private:
   double m_IVA_last_boost_time = m_ICA_last_boost_time;  // time that IVA was last boosted (copies ICA so no new random draw)
   bool m_severe_case_today = false;   // Was an infection that started today severe (drawn with probability theta), reset daily
   bool m_clinical_case_today = false; // Did an infection that started today give a clinical case, reset daily
+  bool m_infection_today = false;     // Did an infection start today, reset daily
+  bool m_treated_today = false;       // Did they start treatment today, reset daily
   
   // Person's blood stage immunity (I.D), i.e. reducing probability of detectiona ond onwards contribution to infectiousness
   double m_ID;                // infection-blocking immunity 
@@ -278,6 +280,12 @@ public:
   
   // Get person's expected severe cases today
   bool get_m_severe_case_today() { return (m_severe_case_today); }
+  
+  // Get whether an infection started today
+  bool get_m_infection_today() { return (m_infection_today); }
+  
+  // Get whether they started treatment today
+  bool get_m_treated_today() { return (m_treated_today); }
   
   // Get person's IB_last_boost_time
   double get_m_IB_last_boost_time() { return (m_IB_last_boost_time); }
