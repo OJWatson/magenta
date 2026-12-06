@@ -475,11 +475,14 @@ Rcpp::List Simulation_Update_cpp(Rcpp::List param_list)
           total_incidence++;
         }
         
-        // log expected severe cases from today's infections
-        total_severe += element.get_m_expected_severe();
-        if (element.get_m_person_age() <= (5 * 365))
+        // log severe cases from today's infections
+        if (element.get_m_severe_case_today())
         {
-          total_severe_05 += element.get_m_expected_severe();
+          total_severe++;
+          if (element.get_m_person_age() <= (5 * 365))
+          {
+            total_severe_05++;
+          }
         }
         
         // log treatment outcomes

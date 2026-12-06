@@ -1,3 +1,11 @@
+## magenta 1.5.2
+
+* Severe cases are drawn: each new infection is severe with probability theta, as in
+  malariasimulation, in place of logging the expected number (the sum of theta). The
+  mean is unchanged but `Severe` and `Severe_05` now carry the run-to-run noise of
+  real counts, and the extra draw changes the random stream, so runs with the same
+  seed give different outputs from 1.5.1.
+
 ## magenta 1.5.1
 
 * Mutation under treatment no longer reads past the end of a drug's resistance loci, and

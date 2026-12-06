@@ -20,9 +20,9 @@ annual rates per person of clinical and severe disease, for all ages and
 for children aged 0 to 5 years.
 }
 \details{
-The severe output is the expected number of severe cases, i.e. the sum of
-the probability that each new infection is severe (Griffin et al. 2015
-Proc R Soc B 282:20142657), rather than a random draw. It is averaged over the logging
+Each new infection is severe with a probability that falls with age and
+severe immunity (Griffin et al. 2015 Proc R Soc B 282:20142657), and severe
+cases are drawn, as in malariasimulation. It is averaged over the logging
 period in the same way as \code{Incidence}. The denominators are the
 population at the end of the logging period.
 }

@@ -1511,10 +1511,10 @@ void Person::event_handle(const Parameters &parameters) {
       if (pending_end > m_number_of_realised_infections)
       {
         
-        // Only infections boost ICA, ID and IVA, as in malariasimulation. Log the expected severe cases
-        // from today's infections first, using IVA before today's boost
+        // Only infections boost ICA, ID and IVA, as in malariasimulation. Draw whether today's
+        // infection is severe first, using IVA before today's boost
         update_immunities_to_today(parameters);
-        m_expected_severe += severe_probability(m_person_age, m_IVA, m_IVM, parameters);
+        m_severe_case_today = rbernoulli1(severe_probability(m_person_age, m_IVA, m_IVM, parameters));
         boost_infection_immunity(parameters);
         
         // Assign infection state, i.e. treated, diseased or asymptomatic
@@ -1655,9 +1655,9 @@ double Person::update(Parameters &parameters)
   // reset this now so we know who has gone to be treated
   m_treatment_outcome = NOT_CLINICAL;
   
-  // reset today's clinical case and expected severe cases, which are set when infections start
+  // reset today's clinical and severe cases, which are set when infections start
   m_clinical_case_today = false;
-  m_expected_severe = 0;
+  m_severe_case_today = false;
   
   // Handle any events that are happening today
   if (m_day_of_next_event == parameters.g_current_time || m_person_age >= parameters.g_max_age) {

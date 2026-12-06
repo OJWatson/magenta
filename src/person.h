@@ -142,7 +142,7 @@ private:
   double m_IVM = 0;               // maternally acquired severe immunity (IVM)
   double m_IVA = 0;               // exposure acquired severe immunity (IVA)
   double m_IVA_last_boost_time = m_ICA_last_boost_time;  // time that IVA was last boosted (copies ICA so no new random draw)
-  double m_expected_severe = 0;       // Expected severe cases from infections that started today, i.e. theta, reset daily
+  bool m_severe_case_today = false;   // Was an infection that started today severe (drawn with probability theta), reset daily
   bool m_clinical_case_today = false; // Did an infection that started today give a clinical case, reset daily
   
   // Person's blood stage immunity (I.D), i.e. reducing probability of detectiona ond onwards contribution to infectiousness
@@ -277,7 +277,7 @@ public:
   double get_m_IVA_last_boost_time() { return (m_IVA_last_boost_time); }
   
   // Get person's expected severe cases today
-  double get_m_expected_severe() { return (m_expected_severe); }
+  bool get_m_severe_case_today() { return (m_severe_case_today); }
   
   // Get person's IB_last_boost_time
   double get_m_IB_last_boost_time() { return (m_IB_last_boost_time); }
