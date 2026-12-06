@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">magenta</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.5.2</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.5.3</span>
       </span>
     </div>
 
@@ -94,7 +94,8 @@
 <span>  quiet <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  quiet_test <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  cluster <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  clear_up <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  clear_up <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  age_band_breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">5</span>, <span class="fl">10</span>, <span class="fl">15</span>, <span class="fl">20</span>, <span class="fl">40</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -117,6 +118,14 @@
 <dt id="arg-clear-up">clear_up<a class="anchor" aria-label="anchor" href="#arg-clear-up"></a></dt>
 <dd><p>Boolean for whether to clear up the memory used by the
 simulation. Default = TRUE</p></dd>
+
+
+<dt id="arg-age-band-breaks">age_band_breaks<a class="anchor" aria-label="anchor" href="#arg-age-band-breaks"></a></dt>
+<dd><p>Numeric vector of the lower ages (years) of the age
+bands used by the by age loggers (<code>Infections_by_age</code>,
+<code>Clinical_by_age</code>, <code>Severe_by_age</code>, <code>Treated_by_age</code> and
+<code>N_by_age</code>). Starts at 0 and the last band is open.
+Default = <code>c(0, 1, 2, 5, 10, 15, 20, 40)</code></p></dd>
 
 </dl></div>
 

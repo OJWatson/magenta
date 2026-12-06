@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">magenta</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.5.2</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.5.3</span>
       </span>
     </div>
 
@@ -84,6 +84,10 @@
       <small>Source: <a href="https://github.com/OJWatson/magenta/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.5.3" id="magenta-153">magenta 1.5.3<a class="anchor" aria-label="anchor" href="#magenta-153"></a></h2>
+<ul><li>New loggers by age: <code>Infections_by_age</code>, <code>Clinical_by_age</code>, <code>Severe_by_age</code> and <code>Treated_by_age</code> (per day over the logging period) and <code>N_by_age</code> (mean number of people), in bands starting at <code>Age_band_breaks</code> (days). The bands are set with <code>age_band_breaks</code> (years) in <code><a href="../reference/housekeeping_list_create.html">housekeeping_list_create()</a></code>, by default <code>c(0, 1, 2, 5, 10, 15, 20, 40)</code>, and states saved before this use the default. No other outputs change.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="1.5.2" id="magenta-152">magenta 1.5.2<a class="anchor" aria-label="anchor" href="#magenta-152"></a></h2>
 <ul><li>Severe cases are drawn: each new infection is severe with probability theta, as in malariasimulation, in place of logging the expected number (the sum of theta). The mean is unchanged but <code>Severe</code> and <code>Severe_05</code> now carry the run-to-run noise of real counts, and the extra draw changes the random stream, so runs with the same seed give different outputs from 1.5.1.</li>
