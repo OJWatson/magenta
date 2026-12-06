@@ -74,6 +74,13 @@ Rcpp::List Simulation_Init_cpp(Rcpp::List param_list)
   parameters.g_h_quiet_print = Rcpp::as<bool>(housekeeping_list["quiet_print"]);
   parameters.g_h_quiet_test_print = Rcpp::as<bool>(housekeeping_list["quiet_test_print"]);
   
+  // age bands for the by age loggers, given in years (kept at their default if not provided)
+  if (housekeeping_list.containsElementNamed("age_band_breaks")) {
+    std::vector<double> age_band_breaks = Rcpp::as<std::vector<double> >(housekeeping_list["age_band_breaks"]);
+    parameters.g_age_band_breaks.clear();
+    for (auto &a : age_band_breaks) parameters.g_age_band_breaks.push_back(static_cast<int>(std::round(a * 365)));
+  }
+  
   // prove that C++ code is being run
   rcpp_out(parameters.g_h_quiet_print, "Rcpp function is working!\n");
   

@@ -172,6 +172,15 @@ Rcpp::List Simulation_Update_cpp(Rcpp::List param_list)
   int daily_infectious_bite_counters = 0;
   std::vector<unsigned int> daily_mutations_per_loci(u_ptr->parameters.g_num_loci,0);
   
+  // by age loggers, with bands starting at g_age_band_breaks (days) and the last band open
+  std::vector<int> &age_band_breaks = u_ptr->parameters.g_age_band_breaks;
+  unsigned int age_band = 0;
+  std::vector<double> infections_by_age(age_band_breaks.size(), 0);
+  std::vector<double> clinical_by_age(age_band_breaks.size(), 0);
+  std::vector<double> severe_by_age(age_band_breaks.size(), 0);
+  std::vector<double> treated_by_age(age_band_breaks.size(), 0);
+  std::vector<double> n_by_age(age_band_breaks.size(), 0);
+  
   // Maternal 
   double mean_psi = 0;
   double pi_sum = 0;
@@ -463,8 +472,16 @@ Rcpp::List Simulation_Update_cpp(Rcpp::List param_list)
         break;
         }
         
+        // log by age, finding the last band whose lower age is at or below their age
+        age_band = std::upper_bound(age_band_breaks.begin(), age_band_breaks.end(), element.get_m_person_age()) - age_band_breaks.begin() - 1;
+        n_by_age[age_band]++;
+        infections_by_age[age_band] += element.get_m_infection_today();
+        severe_by_age[age_band] += element.get_m_severe_case_today();
+        treated_by_age[age_band] += element.get_m_treated_today();
+        
         // log incidence
         daily_incidence_return = element.log_daily_incidence(u_ptr->parameters);
+        clinical_by_age[age_band] += (daily_incidence_return > 0);
         if(daily_incidence_return == 2)
         {
           total_incidence++;
@@ -550,6 +567,16 @@ Rcpp::List Simulation_Update_cpp(Rcpp::List param_list)
     rcpp_out(u_ptr->parameters.g_h_quiet_print, std::to_string(status_eq[element]) + " | ");
   }
   
+  // by age loggers as daily means over the period
+  for (unsigned int a = 0; a < age_band_breaks.size(); a++)
+  {
+    infections_by_age[a] /= log_counter;
+    clinical_by_age[a] /= log_counter;
+    severe_by_age[a] /= log_counter;
+    treated_by_age[a] /= log_counter;
+    n_by_age[a] /= log_counter;
+  }
+  
   
   // Final infection states
   std::vector<int> Infection_States(u_ptr->parameters.g_N);
@@ -618,6 +645,12 @@ Rcpp::List Simulation_Update_cpp(Rcpp::List param_list)
   Loggers.push_back(status_eq[3], "U");
   Loggers.push_back(status_eq[4], "T");
   Loggers.push_back(status_eq[5], "P");
+  Loggers.push_back(infections_by_age, "Infections_by_age");
+  Loggers.push_back(clinical_by_age, "Clinical_by_age");
+  Loggers.push_back(severe_by_age, "Severe_by_age");
+  Loggers.push_back(treated_by_age, "Treated_by_age");
+  Loggers.push_back(n_by_age, "N_by_age");
+  Loggers.push_back(age_band_breaks, "Age_band_breaks");
   
   rcpp_out(u_ptr->parameters.g_h_quiet_print, "\n Loggers Done \n");
   

@@ -71,6 +71,14 @@ window, all ages and under fives respectively. `Log_Counter` is the number of
 days that window covered, which is what you divide by to turn counts into
 rates. `daily_mutations_per_loci` counts mutations at each barcode locus.
 
+**By age.** `Infections_by_age`, `Clinical_by_age`, `Severe_by_age` and
+`Treated_by_age` are new infections, clinical cases, severe cases and people
+starting treatment per day over the logging window, in age bands whose lower
+ages (in days) are in `Age_band_breaks`, with the last band open. `N_by_age` is
+the mean number of people in each band, so dividing by it gives daily incidence
+by age. The bands are set with `age_band_breaks` (in years) in
+`housekeeping_list_create()`, by default `c(0, 1, 2, 5, 10, 15, 20, 40)`.
+
 **Sub-lists.** `Treatments` records treatment outcomes and biting:
 
 ```{r treatments}

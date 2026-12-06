@@ -1,3 +1,12 @@
+## magenta 1.5.3
+
+* New loggers by age: `Infections_by_age`, `Clinical_by_age`, `Severe_by_age` and
+  `Treated_by_age` (per day over the logging period) and `N_by_age` (mean number of
+  people), in bands starting at `Age_band_breaks` (days). The bands are set with
+  `age_band_breaks` (years) in `housekeeping_list_create()`, by default
+  `c(0, 1, 2, 5, 10, 15, 20, 40)`, and states saved before this use the default.
+  No other outputs change.
+
 ## magenta 1.5.2
 
 * Severe cases are drawn: each new infection is severe with probability theta, as in

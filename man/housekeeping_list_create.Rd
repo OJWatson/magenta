@@ -8,7 +8,8 @@ housekeeping_list_create(
   quiet = TRUE,
   quiet_test = TRUE,
   cluster = FALSE,
-  clear_up = TRUE
+  clear_up = TRUE,
+  age_band_breaks = c(0, 1, 2, 5, 10, 15, 20, 40)
 )
 }
 \arguments{
@@ -20,6 +21,12 @@ housekeeping_list_create(
 
 \item{clear_up}{Boolean for whether to clear up the memory used by the 
 simulation. Default = TRUE}
+
+\item{age_band_breaks}{Numeric vector of the lower ages (years) of the age
+bands used by the by age loggers (\code{Infections_by_age},
+\code{Clinical_by_age}, \code{Severe_by_age}, \code{Treated_by_age} and
+\code{N_by_age}). Starts at 0 and the last band is open. 
+Default = \code{c(0, 1, 2, 5, 10, 15, 20, 40)}}
 }
 \description{
 List for simulation housekeeping vars, e.g. quiet prints,

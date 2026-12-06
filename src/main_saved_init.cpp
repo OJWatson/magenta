@@ -81,6 +81,10 @@ Rcpp::List Simulation_Saved_Init_cpp(Rcpp::List param_list)
   // prove that C++ code is being run
   parameters.g_h_quiet_print = Rcpp::as<bool>(parameter_housekeeping_List["g_h_quiet_print"]);
   parameters.g_h_quiet_test_print = Rcpp::as<bool>(parameter_housekeeping_List["g_h_quiet_test_print"]);
+  // states saved before the by age loggers keep the default age bands
+  if (parameter_housekeeping_List.containsElementNamed("g_age_band_breaks")) {
+    parameters.g_age_band_breaks = Rcpp::as<std::vector<int> >(parameter_housekeeping_List["g_age_band_breaks"]);
+  }
   rcpp_out(parameters.g_h_quiet_print, "Rcpp function is working!\n");
   
   // ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------

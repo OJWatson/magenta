@@ -657,7 +657,8 @@ Rcpp::List Simulation_Get_cpp(Rcpp::List param_list)
   Rcpp::List parameter_housekeeping_List = Rcpp::List::create(
     // housekeeping
     Rcpp::Named("g_h_quiet_print")=universe_ptr->parameters.g_h_quiet_print,
-    Rcpp::Named("g_h_quiet_test_print")=universe_ptr->parameters.g_h_quiet_test_print
+    Rcpp::Named("g_h_quiet_test_print")=universe_ptr->parameters.g_h_quiet_test_print,
+    Rcpp::Named("g_age_band_breaks")=universe_ptr->parameters.g_age_band_breaks
   );
   
   // ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
