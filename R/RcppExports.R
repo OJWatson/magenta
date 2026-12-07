@@ -58,6 +58,10 @@ test_pending_infection <- function(state, day_of_change, bite_day, treated, days
     .Call('_magenta_test_pending_infection', PACKAGE = 'magenta', state, day_of_change, bite_day, treated, days)
 }
 
+test_bites_in_a_day <- function(bites, once) {
+    .Call('_magenta_test_bites_in_a_day', PACKAGE = 'magenta', bites, once)
+}
+
 test_barcode_from_PLAF <- function(plaf, n) {
     .Call('_magenta_test_barcode_from_PLAF', PACKAGE = 'magenta', plaf, n)
 }

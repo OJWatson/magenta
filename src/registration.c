@@ -22,6 +22,7 @@ extern SEXP _magenta_Simulation_Init_cpp(SEXP);
 extern SEXP _magenta_Simulation_Saved_Init_cpp(SEXP);
 extern SEXP _magenta_Simulation_Update_cpp(SEXP);
 extern SEXP _magenta_test_barcode_from_PLAF(SEXP, SEXP);
+extern SEXP _magenta_test_bites_in_a_day(SEXP, SEXP);
 extern SEXP _magenta_test_bitset_serialisation(SEXP, SEXP);
 extern SEXP _magenta_test_dependent_barcode_from_PLAF(SEXP, SEXP);
 extern SEXP _magenta_test_generate_next_ibd(SEXP, SEXP, SEXP, SEXP, SEXP);
@@ -55,6 +56,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_magenta_Simulation_Saved_Init_cpp",        (DL_FUNC) &_magenta_Simulation_Saved_Init_cpp,        1},
     {"_magenta_Simulation_Update_cpp",            (DL_FUNC) &_magenta_Simulation_Update_cpp,            1},
     {"_magenta_test_barcode_from_PLAF",           (DL_FUNC) &_magenta_test_barcode_from_PLAF,           2},
+    {"_magenta_test_bites_in_a_day",              (DL_FUNC) &_magenta_test_bites_in_a_day,              2},
     {"_magenta_test_bitset_serialisation",        (DL_FUNC) &_magenta_test_bitset_serialisation,        2},
     {"_magenta_test_dependent_barcode_from_PLAF", (DL_FUNC) &_magenta_test_dependent_barcode_from_PLAF, 2},
     {"_magenta_test_generate_next_ibd",           (DL_FUNC) &_magenta_test_generate_next_ibd,           5},

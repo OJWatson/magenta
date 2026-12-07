@@ -415,7 +415,7 @@ public:
   // --------------------------------------------------------------------------------------------------------
   
   // Set person's individual biting rate
-  double set_initial_m_individual_biting_rate(double zeta_meanlog, double zeta_sdlog);
+  double set_initial_m_individual_biting_rate(const Parameters &parameters);
   
   // Set person's relative chance of biting (psi)
   double set_m_age_dependent_biting_rate(double rho, double a0);

@@ -521,6 +521,7 @@ Rcpp::List Simulation_Get_cpp(Rcpp::List param_list)
     Rcpp::Named("g_rho")=universe_ptr->parameters.g_rho,
     Rcpp::Named("g_zeta_meanlog")=universe_ptr->parameters.g_zeta_meanlog,
     Rcpp::Named("g_zeta_sdlog")=universe_ptr->parameters.g_zeta_sdlog,
+    Rcpp::Named("g_bite_once_a_day")=universe_ptr->parameters.g_bite_once_a_day,
     Rcpp::Named("g_ft")=universe_ptr->parameters.g_ft,
     Rcpp::Named("g_mu0")=universe_ptr->parameters.g_mu0,
     Rcpp::Named("g_mean_mosquito_age")=universe_ptr->parameters.g_mean_mosquito_age,

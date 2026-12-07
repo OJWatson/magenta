@@ -6,7 +6,7 @@ Person::Person(const Parameters &parameters) :
   
   m_person_age{ set_initial_m_person_age(parameters.g_average_age, parameters.g_max_age) },
   m_age_dependent_biting_rate{ set_m_age_dependent_biting_rate(parameters.g_rho, parameters.g_a0) },
-  m_individual_biting_rate{ set_initial_m_individual_biting_rate(parameters.g_zeta_meanlog, parameters.g_zeta_sdlog) }
+  m_individual_biting_rate{ set_initial_m_individual_biting_rate(parameters) }
   {
     // Allocate death day
     set_initial_m_day_of_death(parameters);
@@ -291,10 +291,16 @@ std::vector<boost::dynamic_bitset<>> Person::sample_two_barcodes(const Parameter
 // ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 // Set person's individual biting rate
-double Person::set_initial_m_individual_biting_rate(double zeta_meanlog, double zeta_sdlog) {
+double Person::set_initial_m_individual_biting_rate(const Parameters &parameters) {
   
-  double zeta = rlognorm1(zeta_meanlog, zeta_sdlog);
-  while(zeta > 100) zeta = rlognorm1(zeta_meanlog, zeta_sdlog);
+  // fixed biting heterogeneity groups, as in malariasimulation
+  if (parameters.g_zeta_groups.size() > 0) {
+    return(parameters.g_zeta_groups[sample1(parameters.g_zeta_group_weights,
+                                            std::accumulate(parameters.g_zeta_group_weights.begin(), parameters.g_zeta_group_weights.end(), 0.0))]);
+  }
+  
+  double zeta = rlognorm1(parameters.g_zeta_meanlog, parameters.g_zeta_sdlog);
+  while(zeta > 100) zeta = rlognorm1(parameters.g_zeta_meanlog, parameters.g_zeta_sdlog);
   return(zeta);
   
 }
@@ -462,9 +468,11 @@ void Person::allocate_bite(Parameters &parameters, Mosquito &mosquito)
   // )
   // {
   
-  // Random draw to see if the bite led to an infection
+  // Random draw to see if the bite led to an infection. With g_bite_once_a_day only the first infectious
+  // bite of the day is drawn for, as in malariasimulation, so that k bites infect with probability b not
+  // 1 - (1 - b)^k (m_number_of_bites counts today's infectious bites and is reset each day)
   
-  if (rbernoulli1(m_biting_success_rate)) {
+  if ((!parameters.g_bite_once_a_day || m_number_of_bites == 0) && rbernoulli1(m_biting_success_rate)) {
     
     // Allocate infection
     parameters.g_total_human_infections++;
@@ -1879,4 +1887,39 @@ Rcpp::List test_pending_infection(int state, int day_of_change, int bite_day, bo
   return(Rcpp::List::create(Rcpp::Named("state") = states, Rcpp::Named("strains") = strains,
                             Rcpp::Named("pending") = pending, Rcpp::Named("ICA") = ICA,
                             Rcpp::Named("incidence") = incidence));
+}
+
+// One person bitten `bites` times on one day by infectious mosquitoes with bites that always infect, with
+// or without g_bite_once_a_day. Returns the number of infections drawn
+// [[Rcpp::export]]
+int test_bites_in_a_day(int bites, bool once) {
+  
+  Parameters parameters;
+  parameters.g_current_time = 1;
+  parameters.g_bite_once_a_day = once;
+  parameters.g_b0 = 1.0;
+  parameters.g_b1 = 1.0;
+  parameters.g_phi0 = 0.0;
+  parameters.g_cotransmission_frequencies = {1};
+  parameters.g_cotransmission_frequencies_size = 1;
+  parameters.g_spatial_type = Parameters::METAPOPULATION;
+  parameters.g_percentage_imported_human_infections = 1.0;
+  parameters.g_spatial_total_imported_human_infections = bites;
+  parameters.g_spatial_imported_barcodes.assign(bites, boost::dynamic_bitset<>(Parameters::g_barcode_length));
+  
+  Person person(parameters);
+  Mosquito mosquito;
+  person.set_m_person_age(20 * 365);
+  person.set_m_day_of_death(100000);
+  person.set_m_IB(0);
+  person.set_m_ID(0);
+  person.set_m_ICA(0);
+  person.set_m_ICM_init(0);
+  person.set_m_IVA(0);
+  person.set_m_IVM_init(0);
+  person.set_m_IB_last_calculated_time(0);
+  person.set_m_I_C_D_CM_last_calculated_time(0);
+  person.set_m_infection_state(Person::SUSCEPTIBLE);
+  for (int i = 0; i < bites; i++) person.allocate_bite(parameters, mosquito);
+  return(parameters.g_total_human_infections);
 }
