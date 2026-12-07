@@ -83,6 +83,12 @@ public:
   double g_rho;
   double g_zeta_meanlog;
   double g_zeta_sdlog;
+  // fixed biting heterogeneity groups as in malariasimulation: each person's zeta is one of g_zeta_groups,
+  // drawn with probability g_zeta_group_weights. If empty, zeta is drawn from the lognormal
+  std::vector<double> g_zeta_groups;
+  std::vector<double> g_zeta_group_weights;
+  // as in malariasimulation, only a person's first infectious bite of the day can infect them
+  bool g_bite_once_a_day;
   // diagnostic parameters;
   double g_ft;
   // entomological parameters;

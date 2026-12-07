@@ -221,7 +221,9 @@ by \code{\link{pop_strains_df}}. Default = TRUE}
 
 \item{nmf_list}{List created by \code{\link{nmf_list_create}}}
 
-\item{...}{Other parameters to model_param_list_create
+\item{...}{Other parameters to model_param_list_create, including the
+  options that match malariasimulation, \code{biting_groups} and
+  \code{bite_once_a_day}, which are off by default
 
 \code{pipeline}}
 }

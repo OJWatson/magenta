@@ -108,6 +108,18 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// test_bites_in_a_day
+int test_bites_in_a_day(int bites, bool once);
+RcppExport SEXP _magenta_test_bites_in_a_day(SEXP bitesSEXP, SEXP onceSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< int >::type bites(bitesSEXP);
+    Rcpp::traits::input_parameter< bool >::type once(onceSEXP);
+    rcpp_result_gen = Rcpp::wrap(test_bites_in_a_day(bites, once));
+    return rcpp_result_gen;
+END_RCPP
+}
 // test_barcode_from_PLAF
 SEXP test_barcode_from_PLAF(Rcpp::NumericVector plaf, unsigned int n);
 RcppExport SEXP _magenta_test_barcode_from_PLAF(SEXP plafSEXP, SEXP nSEXP) {

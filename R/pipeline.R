@@ -124,7 +124,9 @@
 #' @param vector_adaptation_list List created by \code{\link{vector_adaptation_list_create}}
 #' @param nmf_list List created by \code{\link{nmf_list_create}}
 #' @param seed Random seed. Default is Random
-#' @param ... Other parameters to model_param_list_create
+#' @param ... Other parameters to model_param_list_create, including the
+#'   options that match malariasimulation, \code{biting_groups} and
+#'   \code{bite_once_a_day}, which are off by default
 #'
 #' \code{pipeline}
 #'
@@ -232,7 +234,7 @@ pipeline <- function(EIR = 120,
     # Create a near equilibirum initial condition
     eqInit <- equilibrium_init_create(
       age_vector = age_vector,
-      het_brackets = 5,
+      het_brackets = if (is.null(mpl$biting_groups)) 5 else mpl$biting_groups,
       ft = ft_odin[1],
       EIR = EIR,
       country = country,
@@ -339,7 +341,7 @@ pipeline <- function(EIR = 120,
     # Create a near equilibirum initial condition
     eqInit <- equilibrium_init_create(
       age_vector = age_vector,
-      het_brackets = 5,
+      het_brackets = if (is.null(mpl$biting_groups)) 5 else mpl$biting_groups,
       ft = ft_odin[1],
       EIR = EIR,
       country = country,

@@ -1,3 +1,17 @@
+## magenta 1.5.4
+
+* Two options, both off by default, to run magenta as malariasimulation does, passed
+  through `pipeline()` to `model_param_list_create()`:
+  * `biting_groups = n` puts each person in one of n biting heterogeneity groups, drawn
+    with the weights of the n-point Gauss-Hermite quadrature, and gives them that
+    group's relative biting rate, in place of a draw from the lognormal. The
+    equilibrium uses the same n groups, so a person starts in their own group's state.
+    Newborns keep the biting rate of the person they replace, as before.
+  * `bite_once_a_day = TRUE` draws for infection only on a person's first infectious
+    bite of a day, so they are infected with probability b however many bites they
+    get. Later bites still count as bites.
+* With both off, runs give the same outputs as 1.5.3 for the same seed.
+
 ## magenta 1.5.3
 
 * New loggers by age: `Infections_by_age`, `Clinical_by_age`, `Severe_by_age` and

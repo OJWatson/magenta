@@ -127,6 +127,9 @@ Rcpp::List Simulation_Saved_Init_cpp(Rcpp::List param_list)
   if (parameters_List.containsElementNamed("g_zeta_sdlog")) {
     parameters.g_zeta_sdlog = Rcpp::as<double>(parameters_List["g_zeta_sdlog"]);
   }
+  if (parameters_List.containsElementNamed("g_bite_once_a_day")) {
+    parameters.g_bite_once_a_day = Rcpp::as<bool>(parameters_List["g_bite_once_a_day"]);
+  }
   // biting heterogeneity groups for maternal immunity. Older saved states do not have these, so use the
   // equilibrium's default 5 groups
   if (parameters_List.containsElementNamed("g_het_brackets")) {

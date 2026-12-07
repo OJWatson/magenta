@@ -341,7 +341,7 @@ equilibrium_init_create <- function(age_vector,
   }
   
   # better het bounds for equilbirum initialisation in individual model
-  het_bounds <- qlnorm(cumsum(het_wt),meanlog = -mpl$sigma2/2, sdlog = sqrt(mpl$sigma2))
+  het_bounds <- qlnorm(pmin(cumsum(het_wt), 1),meanlog = -mpl$sigma2/2, sdlog = sqrt(mpl$sigma2))
   het_bounds[length(het_bounds)] <- 1000
   
   # better age bounds

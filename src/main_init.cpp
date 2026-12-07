@@ -107,6 +107,15 @@ Rcpp::List Simulation_Init_cpp(Rcpp::List param_list)
     parameters.g_zeta_meanlog = -sigma2 / 2.0;
     parameters.g_zeta_sdlog = sqrt(sigma2);
   }
+  // options to match malariasimulation (off if not provided): fixed biting heterogeneity groups, and
+  // one infection draw per bitten person a day
+  if (core_parameter_list.containsElementNamed("zeta_groups")) {
+    parameters.g_zeta_groups = Rcpp::as<std::vector<double> >(core_parameter_list["zeta_groups"]);
+    parameters.g_zeta_group_weights = Rcpp::as<std::vector<double> >(core_parameter_list["zeta_group_weights"]);
+  }
+  if (core_parameter_list.containsElementNamed("bite_once_a_day")) {
+    parameters.g_bite_once_a_day = Rcpp::as<bool>(core_parameter_list["bite_once_a_day"]);
+  }
   read_core("b0", parameters.g_b0);
   read_core("b1", parameters.g_b1);
   read_core("dB", parameters.g_dB);
@@ -274,8 +283,12 @@ Rcpp::List Simulation_Init_cpp(Rcpp::List param_list)
   vector<double> age_brackets = Rcpp::as<vector<double> >(eqSS["age_brackets"]);
   vector<double> het_brackets = Rcpp::as<vector<double> >(eqSS["het_brackets"]);
   
-  // the heterogeneity groups are kept for newborns' maternal immunity
+  // the heterogeneity groups are kept for newborns' maternal immunity. With fixed biting groups each
+  // group's zeta lies in its own bracket, so a person's bracket is their group
   parameters.g_het_brackets = het_brackets;
+  if (parameters.g_zeta_groups.size() > 0 && parameters.g_zeta_groups.size() != het_brackets.size()) {
+    Rcpp::stop("biting_groups must equal the number of het_brackets in the equilibrium");
+  }
   parameters.clear_mothers_today();
   std::vector<double>  ICM_Init = Rcpp::as<std::vector<double> >(eqSS["ICM_Init"]);
   

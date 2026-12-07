@@ -52,6 +52,7 @@ Parameters::Parameters() {
   g_rho = 0.85;
   g_zeta_meanlog = -1.67 / 2.0;
   g_zeta_sdlog = sqrt(1.67);
+  g_bite_once_a_day = false;
   // diagnostic parameters
   g_ft = 0.4;
   // entomological parameters

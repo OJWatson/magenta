@@ -9,6 +9,7 @@ model_param_list_create(
   rho = 0.85,
   a0 = 2920,
   sigma2 = 1.67,
+  biting_groups = NULL,
   max_age = 100 * 365,
   rA = 0.00512821,
   rT = 0.2,
@@ -37,6 +38,7 @@ model_param_list_create(
   IB0 = 43.8787,
   kB = 2.15506,
   uB = 7.19919,
+  bite_once_a_day = FALSE,
   phi0 = 0.791666,
   phi1 = 0.000737,
   dCA = 10950,
@@ -101,6 +103,14 @@ model_param_list_create(
 
 \item{sigma2}{Variance of the log heterogeneity in biting rates. Default = 1.67}
 
+\item{biting_groups}{Number of fixed biting heterogeneity groups. If NULL
+(default) each person's relative biting rate is drawn from a lognormal
+with variance of the log \code{sigma2}. If an integer n, as in
+malariasimulation each person is put in one of n groups, with the
+probabilities of the n-point Gauss-Hermite quadrature of a normal, and
+gets that group's relative biting rate. The equilibrium then uses the same
+n groups. Newborns keep the biting rate of the person they replace.}
+
 \item{max_age}{Maximum age in days. Default = 100*365}
 
 \item{rA}{Rate of leaving asymptomatic infection. Default = 0.00512821}
@@ -156,6 +166,12 @@ model_param_list_create(
 \item{kB}{Shape parameter. Default = 2.15506}
 
 \item{uB}{Duration in which immunity is not boosted. Default = 7.19919}
+
+\item{bite_once_a_day}{If TRUE, as in malariasimulation, only a person's first
+infectious bite of a day is drawn for infection, so a person bitten on a
+day is infected with probability b however many infectious bites they get.
+Later bites still count as bites. Default = FALSE, where every infectious
+bite is drawn for.}
 
 \item{phi0}{Maximum probability due to no immunity. Default = 0.791666}
 
