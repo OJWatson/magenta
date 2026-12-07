@@ -18,7 +18,7 @@ within equilibrium_init_create"><!-- mathjax --><script src="https://cdnjs.cloud
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">magenta</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.5.3</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.5.4</span>
       </span>
     </div>
 
@@ -97,6 +97,7 @@ within <code>equilibrium_init_create</code></p>
 <span>  rho <span class="op">=</span> <span class="fl">0.85</span>,</span>
 <span>  a0 <span class="op">=</span> <span class="fl">2920</span>,</span>
 <span>  sigma2 <span class="op">=</span> <span class="fl">1.67</span>,</span>
+<span>  biting_groups <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  max_age <span class="op">=</span> <span class="fl">100</span> <span class="op">*</span> <span class="fl">365</span>,</span>
 <span>  rA <span class="op">=</span> <span class="fl">0.00512821</span>,</span>
 <span>  rT <span class="op">=</span> <span class="fl">0.2</span>,</span>
@@ -125,6 +126,7 @@ within <code>equilibrium_init_create</code></p>
 <span>  IB0 <span class="op">=</span> <span class="fl">43.8787</span>,</span>
 <span>  kB <span class="op">=</span> <span class="fl">2.15506</span>,</span>
 <span>  uB <span class="op">=</span> <span class="fl">7.19919</span>,</span>
+<span>  bite_once_a_day <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  phi0 <span class="op">=</span> <span class="fl">0.791666</span>,</span>
 <span>  phi1 <span class="op">=</span> <span class="fl">0.000737</span>,</span>
 <span>  dCA <span class="op">=</span> <span class="fl">10950</span>,</span>
@@ -199,6 +201,16 @@ within <code>equilibrium_init_create</code></p>
 
 <dt id="arg-sigma-">sigma2<a class="anchor" aria-label="anchor" href="#arg-sigma-"></a></dt>
 <dd><p>Variance of the log heterogeneity in biting rates. Default = 1.67</p></dd>
+
+
+<dt id="arg-biting-groups">biting_groups<a class="anchor" aria-label="anchor" href="#arg-biting-groups"></a></dt>
+<dd><p>Number of fixed biting heterogeneity groups. If NULL
+(default) each person's relative biting rate is drawn from a lognormal
+with variance of the log <code>sigma2</code>. If an integer n, as in
+malariasimulation each person is put in one of n groups, with the
+probabilities of the n-point Gauss-Hermite quadrature of a normal, and
+gets that group's relative biting rate. The equilibrium then uses the same
+n groups. Newborns keep the biting rate of the person they replace.</p></dd>
 
 
 <dt id="arg-max-age">max_age<a class="anchor" aria-label="anchor" href="#arg-max-age"></a></dt>
@@ -311,6 +323,14 @@ within <code>equilibrium_init_create</code></p>
 
 <dt id="arg-ub">uB<a class="anchor" aria-label="anchor" href="#arg-ub"></a></dt>
 <dd><p>Duration in which immunity is not boosted. Default = 7.19919</p></dd>
+
+
+<dt id="arg-bite-once-a-day">bite_once_a_day<a class="anchor" aria-label="anchor" href="#arg-bite-once-a-day"></a></dt>
+<dd><p>If TRUE, as in malariasimulation, only a person's first
+infectious bite of a day is drawn for infection, so a person bitten on a
+day is infected with probability b however many infectious bites they get.
+Later bites still count as bites. Default = FALSE, where every infectious
+bite is drawn for.</p></dd>
 
 
 <dt id="arg-phi-">phi0<a class="anchor" aria-label="anchor" href="#arg-phi-"></a></dt>
