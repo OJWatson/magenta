@@ -43,9 +43,13 @@ test_that("a fitness cost at a single resistance locus changes a run", {
   skip_on_cran()
 
   hk <- housekeeping_list_create(quiet = TRUE, quiet_test = TRUE, cluster = TRUE)
+  # a drug with no resistance that reads one locus (the default no resistance drug has
+  # an lpf table of length 1, too short for a strain carrying the allele at locus 0)
+  drug <- drug_create(prob_of_lpf = c(1, 1), barcode_res_pos = 0, prophylactic_pos = 0)
   run <- function(cost) {
     dl <- drug_list_create(resistance_flag = TRUE, number_of_resistance_loci = 1,
-                           cost_of_resistance = cost, absolute_fitness_cost_flag = TRUE)
+                           cost_of_resistance = cost, absolute_fitness_cost_flag = TRUE,
+                           drugs = list(drug))
     pipeline(EIR = 20, N = 300, years = 0.5, num_loci = 2, plaf = c(0.5, 0.5),
              drug_list = dl, seed = 5L, housekeeping_list = hk)
   }
