@@ -66,7 +66,7 @@ boost::dynamic_bitset<> Strain::temp_crossovers(Parameters::g_num_loci);
 
 // Work out the strain's relative onward contribution given the fitness costs in the parameters object
 double Strain::relative_contribution(const Parameters &parameters){
-  return(parameters.g_cost_of_resistance[to_ulong_range(parameters.g_resistance_loci[0],parameters.g_resistance_loci.back())]);
+  return(parameters.g_cost_of_resistance[bitset_positions_to_ulong(parameters.g_resistance_loci)]);
 }
 
 // Work out if the strain caused late parasitological failure
@@ -89,20 +89,6 @@ bool Strain::resistant_boolean(const Parameters &parameters, int drug_choice){
 // Get barcode position
 bool Strain::barcode_position(unsigned int position){
   return(m_barcode[position]);
-}
-
-// to_ulong but for range within a bitset
-unsigned long Strain::to_ulong_range(unsigned int start_bit, unsigned int end_bit){
-  
-unsigned long mask = 1;
-unsigned long result = 0;
-for (;start_bit < end_bit; ++ start_bit) {
-  if (m_barcode[start_bit])
-    result |= mask;
-  mask <<= 1;
-}
-return result;
-
 }
 
 // to_ulong but for positions in a bitset
@@ -610,4 +596,15 @@ Rcpp::List test_ibd_conversion(SEXP barcode, unsigned int bl,
 }
 
 
-// add test for to_ulong_range
+// Relative contribution of a strain with the given barcode, resistance loci and cost table
+// [[Rcpp::export]]
+double test_relative_contribution(SEXP barcode, unsigned int bl,
+                                  std::vector<unsigned int> resistance_loci,
+                                  std::vector<double> cost_of_resistance)
+{
+  Parameters parameters;
+  parameters.g_resistance_loci = resistance_loci;
+  parameters.g_cost_of_resistance = cost_of_resistance;
+  Strain strain(sexp_to_bitset(barcode, bl));
+  return(strain.relative_contribution(parameters));
+}
