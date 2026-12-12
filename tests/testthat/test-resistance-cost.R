@@ -43,15 +43,24 @@ test_that("a fitness cost at a single resistance locus changes a run", {
   skip_on_cran()
 
   hk <- housekeeping_list_create(quiet = TRUE, quiet_test = TRUE, cluster = TRUE)
-  # a drug with no resistance that reads one locus (the default no resistance drug has
-  # an lpf table of length 1, too short for a strain carrying the allele at locus 0)
-  drug <- drug_create(prob_of_lpf = c(1, 1), barcode_res_pos = 0, prophylactic_pos = 0)
   run <- function(cost) {
     dl <- drug_list_create(resistance_flag = TRUE, number_of_resistance_loci = 1,
-                           cost_of_resistance = cost, absolute_fitness_cost_flag = TRUE,
-                           drugs = list(drug))
+                           cost_of_resistance = cost, absolute_fitness_cost_flag = TRUE)
     pipeline(EIR = 20, N = 300, years = 0.5, num_loci = 2, plaf = c(0.5, 0.5),
              drug_list = dl, seed = 5L, housekeeping_list = hk)
   }
   expect_false(identical(run(1)$Loggers, run(0.1)$Loggers))
+})
+
+test_that("the default drug has an lpf value for each genotype at its locus", {
+  drug <- drug_create_default_no_resistance()
+  expect_equal(drug$lpf, c(1, 1))
+  expect_length(drug$lpf, 2^length(drug$barcode_positions))
+})
+
+test_that("a drug whose lpf table does not cover its barcode positions is refused", {
+  drug <- drug_create(prob_of_lpf = 1, barcode_res_pos = 0, prophylactic_pos = 0)
+  expect_error(drug_list_create(drugs = list(drug)), "lpf values")
+  expect_silent(drug_list_create(drugs = list(drug_create_dhappq(), drug_create_al(),
+                                              drug_create_asaq())))
 })

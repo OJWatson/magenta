@@ -124,6 +124,13 @@ drug_list_create <- function(resistance_flag = FALSE,
     lapply(drugs, "[[", "barcode_positions")
     )))
   
+  # each drug needs an lpf entry for every genotype at its barcode positions
+  for (d in drugs) {
+    if (length(d$lpf) != 2^length(d$barcode_positions)) {
+      stop("Each drug needs 2^length(barcode_positions) lpf values, one per genotype")
+    }
+  }
+  
   
   l <- list("resistance_flag" = resistance_flag,
             "number_of_resistance_loci" = number_of_resistance_loci,
@@ -353,17 +360,17 @@ drug_create_asaq <- function() {
 #' @export
 drug_create_default_no_resistance <- function() {
   
-  data.frame("lpf" = 1,
-             "barcode_positions" = 0,
-             "prophylactic_positions" = 0, 
-             "dur_P" = 25, 
-             "dur_SPC" = 9,
-             "hill_n" = 4.415815,
-             "hill_kA" = 0.01307829,
-             "hill_res_n" = 9.274472,
-             "hill_res_kA" = 0.02846058)
-  
-  
+  # one lpf entry per genotype at its barcode position, both always cured
+  list("lpf" = c(1, 1),
+       "barcode_positions" = 0,
+       "prophylactic_positions" = 0,
+       "dur_P" = 25,
+       "dur_SPC" = 9,
+       "hill_n" = 4.415815,
+       "hill_kA" = 0.01307829,
+       "hill_res_n" = 9.274472,
+       "hill_res_kA" = 0.02846058)
+
 }
 
 
