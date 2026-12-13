@@ -31,7 +31,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">magenta</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.5.4</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.5.5</span>
       </span>
     </div>
 
@@ -106,7 +106,7 @@
       <h1 data-toc-skip>Simulating antimalarial resistance</h1>
                         <h4 data-toc-skip class="author">OJ Watson</h4>
             
-            <h4 data-toc-skip class="date">2026-11-11</h4>
+            <h4 data-toc-skip class="date">2026-12-12</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/OJWatson/magenta/blob/master/vignettes/Resistance.Rmd" class="external-link"><code>vignettes/Resistance.Rmd</code></a></small>
       <div class="hidden name"><code>Resistance.Rmd</code></div>
@@ -164,14 +164,14 @@ cures, so nobody ever fails treatment:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pipeline.html">pipeline</a></span><span class="op">(</span>EIR <span class="op">=</span> <span class="fl">10</span>, N <span class="op">=</span> <span class="fl">2000</span>, years <span class="op">=</span> <span class="fl">5</span>, ft <span class="op">=</span> <span class="fl">0.4</span>, seed <span class="op">=</span> <span class="fl">1L</span><span class="op">)</span></span>
 <span><span class="co">## Seed set to 1</span></span>
-<span><span class="co">## magenta v1.3.8</span></span>
+<span><span class="co">## magenta v1.5.5</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">out</span><span class="op">$</span><span class="va">Loggers</span><span class="op">$</span><span class="va">Treatments</span><span class="op">)</span></span>
 <span><span class="co">## List of 5</span></span>
-<span><span class="co">##  $ Successful_Treatments         : num 1939</span></span>
+<span><span class="co">##  $ Successful_Treatments         : num 2281</span></span>
 <span><span class="co">##  $ Unsuccesful_Treatments_LPF    : num 0</span></span>
-<span><span class="co">##  $ Not_Treated                   : num 2827</span></span>
-<span><span class="co">##  $ daily_bite_counters           : int 5716049</span></span>
-<span><span class="co">##  $ daily_infectious_bite_counters: int 70846</span></span></code></pre></div>
+<span><span class="co">##  $ Not_Treated                   : num 3572</span></span>
+<span><span class="co">##  $ daily_bite_counters           : int 5887467</span></span>
+<span><span class="co">##  $ daily_infectious_bite_counters: int 75161</span></span></code></pre></div>
 <p><code>Unsuccesful_Treatments_LPF</code> counts treatments that ended
 in a 28 day late parasitological failure (LPF). It is zero here, and
 will stay zero until we give the model a drug that can fail.</p>
@@ -437,7 +437,7 @@ summaries:</p>
 <span></span>
 <span><span class="va">out_standing</span> <span class="op">&lt;-</span> <span class="fu">res_pipeline</span><span class="op">(</span><span class="va">dl</span><span class="op">)</span></span>
 <span><span class="co">## Seed set to 1</span></span>
-<span><span class="co">## magenta v1.3.8</span></span>
+<span><span class="co">## magenta v1.5.5</span></span>
 <span><span class="co">## Starting Stochastic Simulation for 20 years</span></span></code></pre></div>
 <p>The saved elements hold an <code>af</code> vector, one allele
 frequency per locus. The final element of the returned list is the
@@ -488,7 +488,7 @@ is not confounded with the burn-in.</p>
 <span></span>
 <span><span class="va">out_staged</span> <span class="op">&lt;-</span> <span class="fu">res_pipeline</span><span class="op">(</span><span class="va">dl_staged</span>, years <span class="op">=</span> <span class="fl">30</span><span class="op">)</span></span>
 <span><span class="co">## Seed set to 1</span></span>
-<span><span class="co">## magenta v1.3.8</span></span>
+<span><span class="co">## magenta v1.5.5</span></span>
 <span><span class="co">## Starting Stochastic Simulation for 30 years</span></span>
 <span><span class="fu">plot_af</span><span class="op">(</span><span class="fu">af_over_time</span><span class="op">(</span><span class="va">out_staged</span><span class="op">)</span>, main <span class="op">=</span> <span class="st">"Resistance switched on at year 10"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/abline.html" class="external-link">abline</a></span><span class="op">(</span>v <span class="op">=</span> <span class="fl">10</span>, lty <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
@@ -524,7 +524,7 @@ whatever was imported:</p>
 <span>  spatial_mosquitoFOI_matrix <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1</span>, <span class="va">import_years</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">0</span>, <span class="va">years</span> <span class="op">-</span> <span class="va">import_years</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">## Seed set to 1</span></span>
-<span><span class="co">## magenta v1.3.8</span></span>
+<span><span class="co">## magenta v1.5.5</span></span>
 <span><span class="co">## Starting Stochastic Simulation for 30 years</span></span>
 <span></span>
 <span><span class="fu">plot_af</span><span class="op">(</span><span class="fu">af_over_time</span><span class="op">(</span><span class="va">out_import</span><span class="op">)</span>, main <span class="op">=</span> <span class="st">"Imported resistance, selection from year 10"</span><span class="op">)</span></span>
@@ -564,7 +564,7 @@ an unrealistically high rate:</p>
 <span>  mutation_treated_modifier <span class="op">=</span> <span class="fl">10</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">## Seed set to 1</span></span>
-<span><span class="co">## magenta v1.3.8</span></span>
+<span><span class="co">## magenta v1.5.5</span></span>
 <span><span class="co">## Starting Stochastic Simulation for 30 years</span></span>
 <span></span>
 <span><span class="fu">plot_af</span><span class="op">(</span><span class="fu">af_over_time</span><span class="op">(</span><span class="va">out_mutation</span><span class="op">)</span>, main <span class="op">=</span> <span class="st">"De novo emergence under DHA-PPQ"</span><span class="op">)</span></span></code></pre></div>
@@ -582,12 +582,12 @@ doing what you expect:</p>
 <span><span class="va">mutations</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/colSums.html" class="external-link">colSums</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">out_mutation</span><span class="op">[</span><span class="va">pos</span><span class="op">]</span>, <span class="st">"[["</span>, <span class="st">"mutations"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>locus <span class="op">=</span> <span class="va">loci</span>, mutations <span class="op">=</span> <span class="va">mutations</span><span class="op">)</span></span>
 <span><span class="co">##                        locus mutations</span></span>
-<span><span class="co">## 1                    crt 76T        73</span></span>
-<span><span class="co">## 2                   mdr1 86Y        85</span></span>
-<span><span class="co">## 3                  mdr1 184F        88</span></span>
-<span><span class="co">## 4           mdr1 copy number        94</span></span>
-<span><span class="co">## 5               kelch13 580Y        77</span></span>
-<span><span class="co">## 6 plasmepsin 2-3 copy number        81</span></span></code></pre></div>
+<span><span class="co">## 1                    crt 76T        95</span></span>
+<span><span class="co">## 2                   mdr1 86Y        97</span></span>
+<span><span class="co">## 3                  mdr1 184F        79</span></span>
+<span><span class="co">## 4           mdr1 copy number        77</span></span>
+<span><span class="co">## 5               kelch13 580Y       106</span></span>
+<span><span class="co">## 6 plasmepsin 2-3 copy number        82</span></span></code></pre></div>
 <hr>
 </div>
 </div>
@@ -646,11 +646,11 @@ infection.</li>
 <span></span>
 <span><span class="va">out_relative</span> <span class="op">&lt;-</span> <span class="fu">res_pipeline</span><span class="op">(</span><span class="va">dl_cost</span>, years <span class="op">=</span> <span class="fl">20</span><span class="op">)</span></span>
 <span><span class="co">## Seed set to 1</span></span>
-<span><span class="co">## magenta v1.3.8</span></span>
+<span><span class="co">## magenta v1.5.5</span></span>
 <span><span class="co">## Starting Stochastic Simulation for 20 years</span></span>
 <span><span class="va">out_absolute</span> <span class="op">&lt;-</span> <span class="fu">res_pipeline</span><span class="op">(</span><span class="va">dl_absolute</span>, years <span class="op">=</span> <span class="fl">20</span><span class="op">)</span></span>
 <span><span class="co">## Seed set to 1</span></span>
-<span><span class="co">## magenta v1.3.8</span></span>
+<span><span class="co">## magenta v1.5.5</span></span>
 <span><span class="co">## Starting Stochastic Simulation for 20 years</span></span>
 <span></span>
 <span><span class="va">kelch</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">out</span><span class="op">)</span> <span class="fu">af_over_time</span><span class="op">(</span><span class="va">out</span><span class="op">)</span><span class="op">[</span>, <span class="st">"kelch13 580Y"</span><span class="op">]</span></span>
