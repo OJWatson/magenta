@@ -1,3 +1,20 @@
+## magenta 1.5.5
+
+* The fitness cost of resistance is now applied for every resistance locus. Since 1.0
+  the cost table was indexed without the last resistance locus, so with one locus no
+  cost was ever applied, and with several the last locus carried no cost. Loci that
+  are not next to each other on the barcode are now read correctly too. Runs with a
+  cost below 1 at the last resistance locus give different outputs from 1.5.4.
+* `drug_list_create()` now builds the cost table for a single resistance locus, which
+  used to fail with "invalid 'times' argument".
+* `drug_create_default_no_resistance()` now gives an lpf value for both genotypes at its
+  resistance locus. Its table had one value, so with `resistance_flag = TRUE` a strain
+  carrying the allele at locus 0 read past its end. The drug is now a list like the
+  others, not a one-row data frame. `drug_list_create()` stops if a drug does not have
+  `2^length(barcode_positions)` lpf values.
+* The Resistance vignette is rebuilt, so its fitness cost comparison now includes the
+  cost at the last locus (plasmepsin).
+
 ## magenta 1.5.4
 
 * Two options, both off by default, to run magenta as malariasimulation does, passed

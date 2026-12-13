@@ -30,6 +30,7 @@ extern SEXP _magenta_test_ibd_conversion(SEXP, SEXP, SEXP, SEXP);
 extern SEXP _magenta_test_maternal_immunity(SEXP, SEXP, SEXP, SEXP, SEXP);
 extern SEXP _magenta_test_pending_infection(SEXP, SEXP, SEXP, SEXP, SEXP);
 extern SEXP _magenta_test_recombinant_with_ibd(SEXP, SEXP, SEXP, SEXP, SEXP, SEXP);
+extern SEXP _magenta_test_relative_contribution(SEXP, SEXP, SEXP, SEXP);
 extern SEXP _magenta_test_severe_probability(SEXP, SEXP, SEXP);
 extern SEXP odin_itn_irs_contents(SEXP);
 extern SEXP odin_itn_irs_create(SEXP);
@@ -64,6 +65,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_magenta_test_maternal_immunity",           (DL_FUNC) &_magenta_test_maternal_immunity,           5},
     {"_magenta_test_pending_infection",           (DL_FUNC) &_magenta_test_pending_infection,           5},
     {"_magenta_test_recombinant_with_ibd",        (DL_FUNC) &_magenta_test_recombinant_with_ibd,        6},
+    {"_magenta_test_relative_contribution",       (DL_FUNC) &_magenta_test_relative_contribution,       4},
     {"_magenta_test_severe_probability",          (DL_FUNC) &_magenta_test_severe_probability,          3},
     {"odin_itn_irs_contents",                     (DL_FUNC) &odin_itn_irs_contents,                     1},
     {"odin_itn_irs_create",                       (DL_FUNC) &odin_itn_irs_create,                       1},
