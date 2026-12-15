@@ -29,13 +29,16 @@ mu_fv_create(
 \item{int_times}{Timing of intervention changes. Default = NULL, which will 
 assume they are 365 days apart}
 
-\item{full}{Boolean to return the whole deterministic output or just mosquito
-death rate and anthrophagy. Default = FALSE}
+\item{full}{Boolean to return the whole deterministic output or just mu,
+fv, rel_mv and Q. Default = FALSE}
 
 \item{odin_model}{File path to odin model file. Default is the itns and irs
 model included with magenta.}
 }
 \description{
-Grabs spatial incidence and mosquitoFOI vector from database
+Runs the deterministic model with the interventions and returns, for each
+day, the mosquito death rate (mu), feeding rate (fv), adult mosquito density
+relative to the same model without interventions (rel_mv) and the proportion of
+bites taken on humans (Q).
 }
 \keyword{internal}

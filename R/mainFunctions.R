@@ -84,6 +84,10 @@ param_list_simulation_init_create <- function(N = 1e+04, eqSS, barcode_list,
 #' will result in rep(0.132,floor(years*365))
 #' @param fv_vec Vector of mosquito bitings for each day with years. Default = NULL, which
 #' will result in rep(1/3,floor(years*365))
+#' @param rel_mv_vec Vector of adult mosquito density for each day relative to
+#'   no interventions. Default = NULL, which will result in rep(1,floor(years*365))
+#' @param Q_vec Vector of the proportion of bites taken on humans for each day.
+#'   Default = NULL, which uses the baseline Q0
 #' @param statePtr Pointer for current model state as return by \code{simulation_R}$Ptr
 #' @param spatial_list Spatial list
 #' @param drug_list Drug list
@@ -93,6 +97,7 @@ param_list_simulation_init_create <- function(N = 1e+04, eqSS, barcode_list,
 
 param_list_simulation_update_create <- function(years = 1, ft = 0.4,
                                                 mu_vec = NULL, fv_vec = NULL,
+                                                rel_mv_vec = NULL, Q_vec = NULL,
                                                 statePtr, 
                                                 spatial_list, 
                                                 drug_list,
@@ -113,6 +118,16 @@ param_list_simulation_update_create <- function(years = 1, ft = 0.4,
       stop("fv_vec not long enough")
     }
   }
+  if(!is.null(rel_mv_vec)){
+    if(!(length(rel_mv_vec) == floor(years*365))) {
+      stop("rel_mv_vec not long enough")
+    }
+  }
+  if(!is.null(Q_vec)){
+    if(!(length(Q_vec) == floor(years*365))) {
+      stop("Q_vec not long enough")
+    }
+  }
   
   ##---------------------------------------------
   
@@ -124,10 +139,16 @@ param_list_simulation_update_create <- function(years = 1, ft = 0.4,
   if(is.null(fv_vec)){
     fv_vec <- rep(1/3,floor(years*365))
   }
+  # generate rel_mv_vec if needed
+  if(is.null(rel_mv_vec)){
+    rel_mv_vec <- rep(1,floor(years*365))
+  }
   
   # Create paramlist
   param_list <- list(years = years, ft = ft, mu_vec = mu_vec,
                      fv_vec = fv_vec,
+                     rel_mv_vec = rel_mv_vec,
+                     Q_vec = Q_vec,
                      statePtr = statePtr, 
                      spatial_list = spatial_list,
                      drug_list = drug_list,
@@ -302,10 +323,10 @@ simulation_R <- function(param_list, seed) {
     
     ## Check if paramlist is correct length and has right variable names
     stopifnot(is.list(param_list))
-    if(length(param_list)==8)
+    if(length(param_list)==10)
     {
       stopifnot(identical(names(param_list), 
-                          c("years","ft","mu_vec","fv_vec","statePtr", 
+                          c("years","ft","mu_vec","fv_vec","rel_mv_vec","Q_vec","statePtr", 
                             "spatial_list", "drug_list","barcode_list")))  
     }
     else 

@@ -128,6 +128,13 @@ Rcpp::List Simulation_Update_cpp(Rcpp::List param_list)
   std::vector<double> mosquito_death_rates = Rcpp::as<vector<double> >(param_list["mu_vec"]);
   std::vector<double> mosquito_biting_rates = Rcpp::as<vector<double> >(param_list["fv_vec"]);
   
+  // Adult mosquito density relative to no interventions and the proportion of bites on humans, as interventions
+  // kill mosquitoes before they lay eggs and divert bites to animals. Without Q_vec the baseline Q0 is used
+  std::vector<double> mosquito_relative_densities = Rcpp::as<vector<double> >(param_list["rel_mv_vec"]);
+  std::vector<double> anthrophagy = Rf_isNull(param_list["Q_vec"]) ?
+    std::vector<double>(mosquito_relative_densities.size(), u_ptr->parameters.g_Q0) :
+    Rcpp::as<vector<double> >(param_list["Q_vec"]);
+  
   // ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   // END: R -> C++ CONVERSIONS
   // ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -317,8 +324,10 @@ Rcpp::List Simulation_Update_cpp(Rcpp::List param_list)
     // Set deficit equal to how many were on season yesterday
     u_ptr->parameters.g_mosquito_deficit = u_ptr->parameters.g_scourge_today;
     
-    // Calculate today's seasonal amount
-    u_ptr->parameters.g_scourge_today = u_ptr->parameters.g_mean_mv * u_ptr->parameters.g_theta[ u_ptr->parameters.g_calendar_day -1];
+    // Calculate today's seasonal amount, scaled by the fall in density due to interventions (capped at the scourge size)
+    u_ptr->parameters.g_scourge_today = std::min(static_cast<unsigned int>(
+      u_ptr->parameters.g_mean_mv * u_ptr->parameters.g_theta[ u_ptr->parameters.g_calendar_day -1] *
+        mosquito_relative_densities[intervention_counter]), scourge_size);
     
     // Work out the difference
     u_ptr->parameters.g_mosquito_deficit -= u_ptr->parameters.g_scourge_today; // i.e. a positive deficit is a surplus of mosquitos
@@ -365,7 +374,7 @@ Rcpp::List Simulation_Update_cpp(Rcpp::List param_list)
     shuffle_integer_vector(mosquito_biting_queue);
     
     // Adjust the number of bites to account for anthrophagy
-    num_bites *= u_ptr->parameters.g_Q0;
+    num_bites *= anthrophagy[intervention_counter];
     
     // ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     // BITE HANDLING AND ALLOCATIONS

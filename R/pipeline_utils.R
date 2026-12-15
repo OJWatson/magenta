@@ -261,7 +261,10 @@ intervention_grab <- function(country, admin, year_range,
 
 #' Create mosquito death and feeding vector
 #' 
-#' Grabs spatial incidence and mosquitoFOI vector from database
+#' Runs the deterministic model with the interventions and returns, for each
+#' day, the mosquito death rate (mu), feeding rate (fv), adult mosquito density
+#' relative to the same model without interventions (rel_mv) and the proportion of
+#' bites taken on humans (Q).
 #' 
 #' @param eqInit Equilibrium Inititial Conditions
 #' @param ft Annual Treatment Coverage vector
@@ -269,8 +272,8 @@ intervention_grab <- function(country, admin, year_range,
 #' @param irs_cov Annual IRS Coverage vector
 #' @param int_times Timing of intervention changes. Default = NULL, which will 
 #'   assume they are 365 days apart
-#' @param full Boolean to return the whole deterministic output or just mosquito
-#'   death rate and anthrophagy. Default = FALSE
+#' @param full Boolean to return the whole deterministic output or just mu,
+#'   fv, rel_mv and Q. Default = FALSE
 #' @param odin_model File path to odin model file. Default is the itns and irs
 #'   model included with magenta.     
 #' @param years Numeric for total years
@@ -287,7 +290,9 @@ mu_fv_create <- function(eqInit,
   
   if (identical(irs_cov, 0) && identical(itn_cov, 0)) {
     out <- data.frame("mu"=rep(0.132, length(seq_len(round(years*365))+1)),
-                      "fv"=rep(0.333, length(seq_len(round(years*365))+1)))
+                      "fv"=rep(0.333, length(seq_len(round(years*365))+1)),
+                      "rel_mv"=1,
+                      "Q"=eqInit$Q0)
   } else {
     
     message("\nRunning Deterministic Model for ", years, " years")
@@ -348,7 +353,7 @@ mu_fv_create <- function(eqInit,
     out <- model$transform_variables(mod_run)
     
     if(!full){
-      out <- data.frame("mu"=out$mu,"fv"=out$fv)
+      out <- data.frame("mu"=out$mu,"fv"=out$fv,"rel_mv"=out$mv/out$mv_base,"Q"=out$Q)
     }
     
   }
