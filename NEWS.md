@@ -1,5 +1,7 @@
 ## magenta 1.6.1
 
+* `microscopy_detected()` now counts ages 2 to 10. Its lower age bound called
+  `age_brackets()` instead of indexing the argument, so it counted ages 0 to 10.
 * `site_to_pipeline()` sets `itn_cov` to the net use malariasimulation realises from
   the site's net distributions, not the site's stated use. With several distributions
   a year malariasimulation reaches only about two thirds of the stated use (Busia

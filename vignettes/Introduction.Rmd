@@ -53,7 +53,7 @@ For example to run the model for 10 years at an EIR of 1 and no seasonality for 
 
 ``` r
 out1 <- pipeline(EIR = 1, years = 10, N = 10000)
-## Seed set to 955566440
+## Seed set to 685190143
 ## magenta v1.6.1
 ```
 
@@ -63,7 +63,7 @@ By default, magenta will run the simulation for the entire duration and return a
 ``` r
 as.data.frame(out1$Loggers[c("S", "D", "A", "U", "T", "P")])
 ##           S           D         A          U           T           P
-## 1 0.8411441 0.001951452 0.1042531 0.04545951 0.001284767 0.005907068
+## 1 0.8426947 0.001920548 0.1036143 0.04471534 0.001284493 0.005770603
 ```
 
 (See the [model output vignette](Loggers.html) for more info about what is returned in Loggers.) 
@@ -440,7 +440,7 @@ matplot(plafs)
 1. **Admin regions shipped with `magenta`.** `magenta` includes historic interventions (treatment, bed net and IRS coverage), seasonality profiles and importation for admin level one regions in sub-Saharan Africa. The EIR is set from one year's prevalence with a simple heuristic, and nets use `magenta`'s default efficacy, with no insecticide resistance and nets treated as new at the start of each year (the `"breakpoint"` clock in `model_param_list_create()`). This is the approach shown below.
 2. **Imperial malariasimulation site files.** `site_to_pipeline()` takes one unit of a site file, with the EIR calibrated by foresite, the site's seasonality, treatment and IRS, the net use malariasimulation realises from the site's net distributions, and net efficacy at the unit's pyrethroid resistance. Runs set up this way are close to malariasimulation run from the same site file. This is described in [Running from a site file](SiteFiles.html).
 
-E.g. to simulate for Kinshasa from 1980 to 2015 from the shipped admin region data:
+E.g. to simulate for Zaire province in Angola from 1980 to 2015 from the shipped admin region data:
 
 
 ``` r
@@ -449,18 +449,18 @@ E.g. to simulate for Kinshasa from 1980 to 2015 from the shipped admin region da
 year_range <- 1980:2015
 
 # grab the interventions for region of interest
-country <- "Democratic Republic of the Congo"
-admin <- "Kinshasa"
+country <- "Angola"
+admin <- "Zaire"
 ints <- intervention_grab(country = country, 
                           admin = admin,
                           year_range = year_range)
-## Requested: Kinshasa, Democratic Republic of the Congo
-## Returned: Kinshasa, Democratic Republic of the Congo
+## Requested: Zaire, Angola
+## Returned: Zaire, Angola
 
 # grab the importation from the migration model
 spl <- spl_grab(country, admin, year_range)
-## Requested: Kinshasa, Democratic Republic of the Congo
-## Returned: Kinshasa_City, Democratic Republic of the Congo
+## Requested: Zaire, Angola
+## Returned: Zaire, Angola
 
 # get the intervention parmeters
 ft <- ints$ft
@@ -475,7 +475,7 @@ MAP <- read.csv(MAP_file)
 # work out the EIR for the prevalence in year 2000 (i.e. pre interventions)
 pfpr_micro <- MAP$X2000[which(MAP$Name==admin)]
 EIR <- magenta:::pfpr_to_eir_heuristic(ft = 0, PfPR_micro = pfpr_micro)
-## 0.00152858753907675
+## 0.00603836927160417
 
 # run the simulation
 out12 <- pipeline(
@@ -498,8 +498,8 @@ out12 <- pipeline(
 )
 ## Seed set to 693175740
 ## magenta v1.6.1
-## Requested: Kinshasa, Democratic Republic of the Congo
-## Returned: Kinshasa, Democratic Republic of the Congo
+## Requested: Zaire, Angola
+## Returned: Zaire, Angola
 ## 
 ## Running Deterministic Model for 36 years
 ## Starting Stochastic Simulation for 36 years
@@ -526,7 +526,7 @@ points(2000:2015, map_prev)
 
 The above is similar to how the model fitting simulations were laid out and it gives the user a chance to check that the parameter sets being used are the correct parameters. However, you can use `use_historic_interventions` as `TRUE` and provide the year range and `pipeline` will conduct the above parameter searching for you.
 
-This is not a fit: only the EIR is set, from the 2000 prevalence, and the run matches the Malaria Atlas Project estimates until nets come in from 2008. After that it falls below them, because the default nets have no resistance and are always less than a year old, and since version 1.6.0 nets lower the number of mosquitoes and the share of their bites taken on people as they do in `magenta`'s deterministic model, which falls just as far with these inputs. For a place with a site file, `site_to_pipeline()` gives net coverage and efficacy that are closer to what was calibrated.
+This is not a fit: only the EIR is set, from the 2000 prevalence. Here the run matches the Malaria Atlas Project estimates until nets come in from 2007 and falls with them, but from 2011 the estimates keep falling while the run levels off, ending about 0.1 above them. Elsewhere the same set-up can fall well below the estimates (e.g. Kinshasa, where the default nets, with no resistance and always less than a year old, take prevalence far lower) or trail them (where prevalence fell before the shipped net coverage rises). For a place with a site file, `site_to_pipeline()` gives net coverage and efficacy that are closer to what was calibrated.
 
 As an aside, `magenta` has a multitude of little helped functions like `microscopy_detected` that are not exported currently, due to their use in mainly assisting downstream analysis rather than being for simulation directly. 
 
