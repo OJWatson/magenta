@@ -1,7 +1,7 @@
 Package: magenta
 Type: Package
 Title: Individual-Based Simulation Model of Malaria Epidemiology and Genomics
-Version: 1.6.0
+Version: 1.6.1
 Authors@R: 
     c(person(given = "OJ",
              family = "Watson",
@@ -34,7 +34,8 @@ Imports:
 Remotes: 
     mrc-ide/odin,
     mrc-ide/dde,
-    mrc-ide/site
+    mrc-ide/site,
+    mrc-ide/netz
 LinkingTo: Rcpp, BH
 LazyData: TRUE
 LazyDataCompression: xz
@@ -48,6 +49,7 @@ Suggests:
     lattice,
     RColorBrewer,
     cowplot,
-    site
+    site,
+    netz
 Encoding: UTF-8
 Config/roxygen2/version: 8.1.0

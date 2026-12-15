@@ -107,23 +107,28 @@ test_that("site_to_pipeline", {
   expect_equal(a$ft[1:3], c(0, 0, 0))
   expect_equal(a$itn_cov[1:3], c(0, 0, 0))
   expect_equal(a$ft[4:8], site_ft(int$treatment$implementation$tx_cov, dl))
-  expect_equal(a$itn_cov[4:8], int$itn$use$itn_use)
+  use <- site_itn_use(int$itn, 2000:2004)$use
+  expect_equal(a$itn_cov[4:8], use)
   expect_equal(a$irs_cov[4:8], 0.75 * int$irs$implementation$irs_cov)
   expect_equal(attr(a, "tx_cov")[4:8], int$treatment$implementation$tx_cov)
 
   # burn-in at the first year's values
   b <- site_to_pipeline(site, burnin = 2, burnin_interventions = "first", drug_list = dl)
-  expect_equal(b$itn_cov[1:3], rep(int$itn$use$itn_use[1], 3))
+  expect_equal(b$itn_cov[1:3], rep(use[1], 3))
 
   # nets from site::net_efficacy at the use weighted resistance
   res <- site$vectors$pyrethroid_resistance
-  r <- round(stats::weighted.mean(res$pyrethroid_resistance, int$itn$use$itn_use), 2)
+  r <- round(stats::weighted.mean(res$pyrethroid_resistance, use), 2)
   ne <- site::net_efficacy
   ne <- ne[ne$net_type == "pyrethroid_only" & round(ne$pyrethroid_resistance, 2) == r, ]
   expect_equal(c(a$d_ITN0, a$r_ITN0, a$r_ITN1), c(ne$dn0, ne$rn0, ne$rnm))
   expect_equal(a$itn_half_life, ne$gamman * log(2))
-  expect_equal(a$ITN_interval, int$itn$retention_half_life)
   expect_equal(a$itn_decay_clock, "constant")
+
+  # a net life whose constant-clock mean decay is that of nets in use
+  x <- a$ITN_interval / ne$gamman
+  expect_equal((1 - exp(-x)) / x, site_itn_use(int$itn, 2000:2004, ne$gamman)$decay,
+               tolerance = 1e-6)
 
   # species weighted vector parameters
   v <- site$vectors$vector_species
@@ -166,4 +171,29 @@ test_that("core parameters and seasonality reach the individual model on a fresh
                                 ft = 0, EIR = 10, model_param_list = model_param_list_create(),
                                 country = "Kenya", admin = "Kisumu", quiet = TRUE)
   expect_equal(equilibrium_ss_create(eq)$theta, seasonal_profile("Kisumu", "Kenya"))
+})
+
+test_that("site_itn_use gives the net use malariasimulation realises", {
+  skip_if_not_installed("site")
+  skip_if_not_installed("netz")
+  itn <- readRDS(test_path("fixtures", "site_busia_urban.rds"))$interventions$itn
+
+  # four rounds a year: realised use falls below the site's stated use, as
+  # malariasimulation's nets are lost on their own clocks
+  u <- site_itn_use(itn, 2000:2004)
+  expect_length(u$use, 5)
+  expect_true(all(u$use > 0))
+  expect_lt(mean(u$use), mean(itn$use$itn_use))
+  expect_equal(u$decay, 1)
+
+  # older nets decay more
+  expect_lt(site_itn_use(itn, 2000:2004, gamman = 1000)$decay,
+            site_itn_use(itn, 2000:2004, gamman = 2000)$decay)
+
+  # without distributions site_to_pipeline uses the stated use
+  site <- readRDS(test_path("fixtures", "site_busia_urban.rds"))
+  site$interventions$itn$implementation <- NULL
+  a <- site_to_pipeline(site, burnin = 3, drug_list = drug_list_create(drugs = list(drug_create_al())))
+  expect_equal(a$itn_cov[4:8], itn$use$itn_use)
+  expect_equal(a$ITN_interval, itn$retention_half_life)
 })

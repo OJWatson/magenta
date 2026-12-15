@@ -71,8 +71,11 @@ site_ft <- function(tx_cov, drug_list = drug_list_create()) {
 #'     \code{burnin_interventions = "none"} the burn-in has no treatment, ITNs or
 #'     IRS (so the starting equilibrium is at ft = 0); with \code{"first"} it
 #'     holds the first year's values.
-#'   \item Yearly interventions: \code{itn_cov} is the site's ITN use,
-#'     \code{irs_cov} the site's IRS coverage times \code{irs_scale} (0.75, the
+#'   \item Yearly interventions: \code{itn_cov} is the ITN use that
+#'     malariasimulation realises from the site's net distributions, which is
+#'     lower than the site's stated use when there are several distributions a
+#'     year (the site's EIR is calibrated at the realised use). Without
+#'     distributions in the site it is the site's use. \code{irs_cov} the site's IRS coverage times \code{irs_scale} (0.75, the
 #'     adjustment malariasimulation runs apply), and \code{ft} from
 #'     \code{\link{site_ft}} with \code{drug_list}. Years missing from the site
 #'     are 0.
@@ -82,11 +85,12 @@ site_ft <- function(tx_cov, drug_list = drug_list_create()) {
 #'     site years weighted by ITN use (magenta has one net efficacy for the whole
 #'     run). The ITN half-life is \code{gamman * log(2)} (malariasimulation's
 #'     decay is \code{exp(-t / gamman)}), and nets are aged with the "constant"
-#'     clock over a life of the site's retention half-life (see
-#'     \code{itn_decay_clock} in \code{\link{model_param_list_create}}). This is
-#'     the mean efficacy of nets in use when nets are topped up every year to
-#'     hold use steady, as the site's yearly distributions do. Without a
-#'     retention half-life the net life is 3 years.
+#'     clock (see \code{itn_decay_clock} in
+#'     \code{\link{model_param_list_create}}) over a net life
+#'     (\code{ITN_interval}) chosen so that the mean efficacy equals that of the
+#'     nets in use in malariasimulation, averaged over the site years. Without
+#'     distributions in the site the net life is the site's retention half-life,
+#'     or 3 years without that.
 #'   \item Vectors: \code{Q0}, \code{bites_Bed}, \code{bites_Indoors} and
 #'     \code{mu0} are the species means (weighted by \code{prop}) of \code{Q0},
 #'     \code{phi_bednets}, \code{phi_indoors} and \code{mum}.
@@ -162,6 +166,10 @@ site_to_pipeline <- function(site,
   itn_use <- by_year(int$itn$use, "itn_use")
   irs_cov <- by_year(int$irs$implementation, "irs_cov")
 
+  # the net use malariasimulation realises from the site's net distributions
+  realised <- !is.null(int$itn$implementation) && sum(itn_use) > 0
+  if (realised) itn_use <- site_itn_use(int$itn, years)$use
+
   pad <- function(x) {
     c(rep(if (burnin_interventions == "none") 0 else x[1], burnin), x)
   }
@@ -178,7 +186,16 @@ site_to_pipeline <- function(site,
              round(ne$pyrethroid_resistance, 2) == resistance, ]
   if (nrow(ne) != 1) stop("no net_efficacy row for ", net_type, " at resistance ", resistance)
 
+  # net life for the constant clock: the retention half-life, or, from the
+  # distributions, the life whose mean decay is that of nets in use in
+  # malariasimulation
   retention <- int$itn$retention_half_life
+  if (is.null(retention)) retention <- 3 * 365
+  if (realised) {
+    decay <- site_itn_use(int$itn, years, ne$gamman)$decay
+    f <- function(x) (1 - exp(-x)) / x - decay
+    retention <- stats::uniroot(f, c(1e-6, 50))$root * ne$gamman
+  }
 
   # species weighted vector parameters
   v <- site$vectors$vector_species
@@ -199,7 +216,7 @@ site_to_pipeline <- function(site,
     r_ITN0 = ne$rn0,
     r_ITN1 = ne$rnm,
     itn_half_life = ne$gamman * log(2),
-    ITN_interval = if (is.null(retention)) 3 * 365 else retention,
+    ITN_interval = retention,
     itn_decay_clock = "constant",
     Q0 = wsum("Q0"),
     bites_Bed = wsum("phi_bednets"),
@@ -209,4 +226,39 @@ site_to_pipeline <- function(site,
   attr(args, "year") <- c(years[1] - rev(seq_len(burnin)), years)
   attr(args, "tx_cov") <- tx_cov
   args
+}
+
+# Net use and the mean decay of nets in use, as malariasimulation realises them
+# from a site's net distributions (site$interventions$itn). The site's use is
+# turned into distributions as malariasimulation runs do it. Each round goes to
+# people at random and replaces their net, so a round's nets are in use if they
+# are kept (netz::net_loss_map) and their owners got none in a later round.
+# Returns the yearly mean use for `years` and the use weighted mean of
+# exp(-age / gamman) over them.
+site_itn_use <- function(itn, years, gamman = Inf) {
+  imp <- itn$implementation
+  dist <- site::site_usage_to_model_distribution(
+    usage = itn$use$itn_use, usage_year = itn$use$year,
+    usage_day_of_year = itn$use$usage_day_of_year,
+    distribution_year = imp$year,
+    distribution_day_of_year = imp$distribution_day_of_year,
+    distribution_lower = imp$distribution_lower,
+    distribution_upper = imp$distribution_upper,
+    net_loss_function = netz::net_loss_map, half_life = itn$retention_half_life)
+  start <- min(years, imp$year)
+  td <- (imp$year - start) * 365 + imp$distribution_day_of_year
+  t <- seq_len((max(years) - start + 1) * 365)
+  r <- vapply(t, function(tt) {
+    k <- which(td <= tt)
+    if (length(k) == 0) return(c(0, 0))
+    cov <- dist[k]
+    age <- tt - td[k]
+    w <- cov * rev(cumprod(rev(c(1 - cov[-1], 1)))) *
+      netz::net_loss_map(age, itn$retention_half_life)
+    c(sum(w), sum(w * exp(-age / gamman)))
+  }, numeric(2))
+  y <- start + (t - 1) %/% 365
+  keep <- y %in% years
+  list(use = as.numeric(tapply(r[1, keep], y[keep], mean)),
+       decay = sum(r[2, keep]) / sum(r[1, keep]))
 }
