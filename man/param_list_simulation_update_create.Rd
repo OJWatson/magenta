@@ -9,6 +9,8 @@ param_list_simulation_update_create(
   ft = 0.4,
   mu_vec = NULL,
   fv_vec = NULL,
+  rel_mv_vec = NULL,
+  Q_vec = NULL,
   statePtr,
   spatial_list,
   drug_list,
@@ -25,6 +27,12 @@ will result in rep(0.132,floor(years*365))}
 
 \item{fv_vec}{Vector of mosquito bitings for each day with years. Default = NULL, which
 will result in rep(1/3,floor(years*365))}
+
+\item{rel_mv_vec}{Vector of adult mosquito density for each day relative to
+no interventions. Default = NULL, which will result in rep(1,floor(years*365))}
+
+\item{Q_vec}{Vector of the proportion of bites taken on humans for each day.
+Default = NULL, which uses the baseline Q0}
 
 \item{statePtr}{Pointer for current model state as return by \code{simulation_R}$Ptr}
 

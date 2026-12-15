@@ -1,3 +1,18 @@
+## magenta 1.6.0
+
+* Bed nets and spraying now lower the number of mosquitoes and the share of their
+  bites taken on humans in the individual model, as they do in the deterministic
+  model. Before, interventions reached the individual model only through the mosquito
+  death and feeding rates, so mosquitoes died younger but their number stayed fixed
+  and the share of bites on humans stayed at `Q0`, which left 1.4-1.9 times more
+  transmission than the deterministic model. The deterministic model now also tracks
+  the mosquito population without interventions, and `mu_fv_create()` returns the
+  adult density relative to it (`rel_mv`) and `Q` for each day. The individual model
+  scales its daily mosquito number by `rel_mv`, on top of seasonality, and allocates
+  bites with `Q`.
+* Every run with nets or spraying gives different outputs from 1.5.5. Runs without
+  them give the same outputs for the same seed.
+
 ## magenta 1.5.5
 
 * The fitness cost of resistance is now applied for every resistance locus. Since 1.0

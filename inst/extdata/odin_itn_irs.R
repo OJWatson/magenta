@@ -375,6 +375,17 @@ deriv(LL) <- EL/dEL - muLL*(1+gammaL*(EL + LL)/KL)*LL - LL/dLL
 # pupae - mortality - fully developed pupae
 deriv(PL) <- LL/dLL - muPL*PL - PL/dPL
 
+# The same larval and adult mosquito populations without interventions, so the
+# individual model can scale its mosquito numbers by mv/mv_base
+initial(EL_base) <- init_EL
+initial(LL_base) <- init_LL
+initial(PL_base) <- init_PL
+initial(mv_base) <- (init_Sv + init_Ev + init_Iv) * mv0
+deriv(EL_base) <- beta_larval*mv_base-muEL*(1+(EL_base+LL_base)/KL)*EL_base - EL_base/dEL
+deriv(LL_base) <- EL_base/dEL - muLL*(1+gammaL*(EL_base + LL_base)/KL)*LL_base - LL_base/dLL
+deriv(PL_base) <- LL_base/dLL - muPL*PL_base - PL_base/dPL
+deriv(mv_base) <- 0.5*PL_base/dPL - mu0*mv_base
+
 ##------------------------------------------------------------------------------
 ########################
 ## INTERVENTION MODEL ##
