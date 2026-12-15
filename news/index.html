@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">magenta</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.6.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.6.1</span>
       </span>
     </div>
 
@@ -84,6 +84,13 @@
       <small>Source: <a href="https://github.com/OJWatson/magenta/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.6.1" id="magenta-161">magenta 1.6.1<a class="anchor" aria-label="anchor" href="#magenta-161"></a></h2>
+<ul><li>
+<code>microscopy_detected()</code> now counts ages 2 to 10. Its lower age bound called <code><a href="../reference/age_brackets.html">age_brackets()</a></code> instead of indexing the argument, so it counted ages 0 to 10.</li>
+<li>
+<code><a href="../reference/site_to_pipeline.html">site_to_pipeline()</a></code> sets <code>itn_cov</code> to the net use malariasimulation realises from the site’s net distributions, not the site’s stated use. With several distributions a year malariasimulation reaches only about two thirds of the stated use (Busia urban 2000-2024: 0.28 against 0.42), and the site’s EIR is calibrated at the realised use. Since 1.6.0 gave nets their full effect, the stated use left magenta well below malariasimulation from 2012 at the Kenya sites. The net life for the constant clock (<code>ITN_interval</code>) is now chosen so that the mean net efficacy equals that of nets in use in malariasimulation. Sites without net distributions use the stated use and the retention half-life as before. Needs the netz package.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="1.6.0" id="magenta-160">magenta 1.6.0<a class="anchor" aria-label="anchor" href="#magenta-160"></a></h2>
 <ul><li>Bed nets and spraying now lower the number of mosquitoes and the share of their bites taken on humans in the individual model, as they do in the deterministic model. Before, interventions reached the individual model only through the mosquito death and feeding rates, so mosquitoes died younger but their number stayed fixed and the share of bites on humans stayed at <code>Q0</code>, which left 1.4-1.9 times more transmission than the deterministic model. The deterministic model now also tracks the mosquito population without interventions, and <code><a href="../reference/mu_fv_create.html">mu_fv_create()</a></code> returns the adult density relative to it (<code>rel_mv</code>) and <code>Q</code> for each day. The individual model scales its daily mosquito number by <code>rel_mv</code>, on top of seasonality, and allocates bites with <code>Q</code>.</li>

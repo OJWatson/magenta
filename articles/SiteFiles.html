@@ -31,7 +31,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">magenta</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.6.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.6.1</span>
       </span>
     </div>
 
@@ -106,7 +106,7 @@
       <h1 data-toc-skip>Running from a site file</h1>
                         <h4 data-toc-skip class="author">OJ Watson</h4>
             
-            <h4 data-toc-skip class="date">2026-11-27</h4>
+            <h4 data-toc-skip class="date">2026-12-15</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/OJWatson/magenta/blob/master/vignettes/SiteFiles.Rmd" class="external-link"><code>vignettes/SiteFiles.Rmd</code></a></small>
       <div class="hidden name"><code>SiteFiles.Rmd</code></div>
@@ -151,7 +151,8 @@ insecticide.</p>
 <li>a burn-in, 20 years by default, with no treatment, nets or IRS, so
 the run starts from the untreated equilibrium at the site’s EIR (as the
 site’s EIR is calibrated);</li>
-<li>the site’s yearly bed net use, IRS coverage (times 0.75, as
+<li>yearly bed net use (the use malariasimulation realises from the
+site’s net distributions), the site’s IRS coverage (times 0.75, as
 malariasimulation runs use) and treatment;</li>
 <li>bed net efficacy from <code><a href="https://rdrr.io/pkg/site/man/net_efficacy.html" class="external-link">site::net_efficacy</a></code> at the unit’s
 pyrethroid resistance, and species-weighted mosquito bionomics.</li>
@@ -178,16 +179,26 @@ malariasimulation.</p>
 <div class="section level3">
 <h3 id="bed-nets">Bed nets<a class="anchor" aria-label="anchor" href="#bed-nets"></a>
 </h3>
-<p>malariasimulation tracks each net from distribution, and its
-insecticide decays as <code>exp(-t / gamman)</code>. The site’s nets are
-topped up every year to hold use at the site’s values, and are kept for
-about the retention half-life (825 days), so the nets in use at any time
-are a mix of ages. <code>magenta</code> has a single bed net efficacy at
-each time, so <code><a href="../reference/site_to_pipeline.html">site_to_pipeline()</a></code> uses the
-<code>"constant"</code> ITN decay clock (<code>itn_decay_clock</code> in
-<code><a href="../reference/model_param_list_create.html">model_param_list_create()</a></code>), which holds efficacy at its
-mean over a net life of the retention half-life, with a half-life of
-<code>gamman * log(2)</code>.</p>
+<p>The site gives net use each year, and malariasimulation runs turn it
+into net distributions, four rounds a year, with <code>netz</code>.
+malariasimulation then tracks each net from its distribution: nets are
+lost with the site’s retention half-life (825 days in Busia urban) and
+their insecticide decays as <code>exp(-t / gamman)</code>.
+<code>netz</code> sizes each round as if it renewed the whole stock of
+nets, but malariasimulation loses each net on its own clock, so net use
+in malariasimulation never reaches the site’s use: in Busia urban it
+averages 0.28 over 2000-2024 against the site’s 0.42. The site’s EIR was
+calibrated in malariasimulation at this lower use, so
+<code><a href="../reference/site_to_pipeline.html">site_to_pipeline()</a></code> sets <code>itn_cov</code> to the use
+malariasimulation realises (shown below), not to the site’s use.</p>
+<p><code>magenta</code> has a single net efficacy at each time, so
+<code><a href="../reference/site_to_pipeline.html">site_to_pipeline()</a></code> uses the <code>"constant"</code> ITN
+decay clock (<code>itn_decay_clock</code> in
+<code><a href="../reference/model_param_list_create.html">model_param_list_create()</a></code>). This holds efficacy at its mean
+over a net life of <code>ITN_interval</code> days, with the
+insecticide’s half-life <code>gamman * log(2)</code>. The net life is
+chosen so that this mean equals the mean efficacy of the nets in use in
+malariasimulation (845 days in Busia urban).</p>
 </div>
 </div>
 <div class="section level2">
@@ -241,9 +252,9 @@ site file.</li>
 <span><span class="va">site</span> <span class="op">&lt;-</span> <span class="va">res</span><span class="op">$</span><span class="va">site</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">runs</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"model"</span>, <span class="st">"version"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="co">##                                    model version</span></span>
-<span><span class="co">## 1                                magenta   1.5.0</span></span>
 <span><span class="co">## 151                    malariasimulation   3.0.1</span></span>
 <span><span class="co">## 301 malariasimulation (exponential ages)   3.0.1</span></span>
+<span><span class="co">## 1                                magenta   1.6.1</span></span>
 <span></span>
 <span><span class="va">model_colours</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>magenta <span class="op">=</span> <span class="st">"#c51b7d"</span>, malariasimulation <span class="op">=</span> <span class="st">"#2166ac"</span>,</span>
 <span>                   <span class="st">"malariasimulation (exponential ages)"</span> <span class="op">=</span> <span class="st">"#7fbf7b"</span><span class="op">)</span></span>
@@ -278,7 +289,8 @@ site file.</li>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">iv</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span><span class="va">site</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"unit"</span>, <span class="st">"year"</span><span class="op">)</span><span class="op">]</span>, input <span class="op">=</span> <span class="st">"Treatment (tx_cov)"</span>, value <span class="op">=</span> <span class="va">site</span><span class="op">$</span><span class="va">tx_cov</span><span class="op">)</span>,</span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span><span class="va">site</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"unit"</span>, <span class="st">"year"</span><span class="op">)</span><span class="op">]</span>, input <span class="op">=</span> <span class="st">"Bed net use"</span>, value <span class="op">=</span> <span class="va">site</span><span class="op">$</span><span class="va">itn_use</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span><span class="va">site</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"unit"</span>, <span class="st">"year"</span><span class="op">)</span><span class="op">]</span>, input <span class="op">=</span> <span class="st">"Bed net use (site)"</span>, value <span class="op">=</span> <span class="va">site</span><span class="op">$</span><span class="va">itn_use</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span><span class="va">site</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"unit"</span>, <span class="st">"year"</span><span class="op">)</span><span class="op">]</span>, input <span class="op">=</span> <span class="st">"Bed net use (realised)"</span>, value <span class="op">=</span> <span class="va">site</span><span class="op">$</span><span class="va">itn_realised</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span><span class="va">site</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"unit"</span>, <span class="st">"year"</span><span class="op">)</span><span class="op">]</span>, input <span class="op">=</span> <span class="st">"IRS coverage"</span>, value <span class="op">=</span> <span class="va">site</span><span class="op">$</span><span class="va">irs_cov</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">iv</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span><span class="va">year</span>, <span class="va">value</span>, colour <span class="op">=</span> <span class="va">input</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -329,17 +341,17 @@ value.</p>
 <span>                        data <span class="op">=</span> <span class="va">y</span>, FUN <span class="op">=</span> <span class="va">mean</span><span class="op">)</span></span>
 <span><span class="va">tab</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="va">tab</span><span class="op">$</span><span class="va">unit</span>, <span class="va">tab</span><span class="op">$</span><span class="va">model</span><span class="op">)</span>, <span class="op">]</span></span>
 <span><span class="co">##              unit                                model  pfpr_2_10  clinical</span></span>
-<span><span class="co">## 1     Busia urban                              magenta 0.49026145 0.6589800</span></span>
+<span><span class="co">## 1     Busia urban                              magenta 0.48389601 0.6485933</span></span>
 <span><span class="co">## 3     Busia urban                    malariasimulation 0.48831023 0.5516122</span></span>
 <span><span class="co">## 5     Busia urban malariasimulation (exponential ages) 0.49204903 0.6265229</span></span>
-<span><span class="co">## 2 Nyandarua rural                              magenta 0.06877799 0.1456733</span></span>
+<span><span class="co">## 2 Nyandarua rural                              magenta 0.06748473 0.1426867</span></span>
 <span><span class="co">## 4 Nyandarua rural                    malariasimulation 0.07443231 0.1521549</span></span>
 <span><span class="co">## 6 Nyandarua rural malariasimulation (exponential ages) 0.07729246 0.1510800</span></span>
 <span><span class="co">##   clinical_05</span></span>
-<span><span class="co">## 1  1.54348177</span></span>
+<span><span class="co">## 1  1.51753199</span></span>
 <span><span class="co">## 3  1.41977744</span></span>
 <span><span class="co">## 5  1.46626727</span></span>
-<span><span class="co">## 2  0.09804645</span></span>
+<span><span class="co">## 2  0.09706074</span></span>
 <span><span class="co">## 4  0.10113195</span></span>
 <span><span class="co">## 6  0.10741549</span></span></code></pre></div>
 <p>In 2000 <code>magenta</code> and malariasimulation agree closely:
@@ -353,16 +365,13 @@ incidence and prevalence little. Both models are well below the site
 file’s PfPR2-10 in Busia urban (0.73), which comes from the site’s
 calibration or how these runs differ from foresite’s, not from
 <code>magenta</code>.</p>
-<p>The models then drift apart over time, as interventions come in and
-the places where they are encoded differently start to matter:</p>
+<p>From 2000 interventions come in, and some are set up differently in
+the two models:</p>
 <ul>
-<li>bed nets: malariasimulation (and the site file) gives people fresh
-nets at each campaign, from net distributions converted from use with
-<code>netz</code> net loss and the site’s retention half-life, and the
-efficacy of each net then decays from its own distribution;
-<code>magenta</code> holds efficacy at its mean over a net life (the
-<code>"constant"</code> clock) and takes the site’s net use directly as
-coverage;</li>
+<li>bed nets: malariasimulation gives each person a net at a
+distribution and the net’s efficacy then decays from that day, while
+<code>magenta</code> gives the realised use as coverage at the mean
+efficacy of nets in use (see above);</li>
 <li>biting heterogeneity: both draw individual biting rates from the
 same lognormal, but <code>magenta</code> starts people from 5
 equilibrium heterogeneity groups, so who is bitten most is set up
@@ -378,13 +387,24 @@ about 41 for the SP drug);</li>
 <li>vectors and IRS: malariasimulation models each vector species and
 its own IRS and net effects, while <code>magenta</code> uses one
 mosquito population with species-weighted <code>Q0</code> and bites
-indoors and in bed, and a default IRS efficacy.</li>
+indoors and in bed, and a default IRS efficacy;</li>
+<li>what <code>magenta</code> leaves out: in Busia urban the site
+switches to PBO nets from 2023, which kill more mosquitoes, and gives
+RTS,S from 2019. malariasimulation models both and <code>magenta</code>
+does not.</li>
 </ul>
-<p>Because of these, clinical incidence from <code>magenta</code> runs
-set up this way should be used with care in years of high net use, and
-the comparison is for getting <code>magenta</code> into the right
-transmission setting rather than for matching malariasimulation year by
-year.</p>
+<p>Even so, the models stay close. In Busia urban PfPR2-10 in
+<code>magenta</code> is on average 5% above malariasimulation over
+2000-2011 and 4% above over 2012-2024, and all ages clinical incidence
+is 4-6% above malariasimulation run with exponential ages. The exception
+is 2023-2024, when the PBO nets and RTS,S lower malariasimulation but
+not <code>magenta</code> (in 2024 PfPR2-10 is 0.22 in
+<code>magenta</code> against 0.19, and under 5 incidence 0.61 against
+0.35). In Nyandarua rural <code>magenta</code> is about 8% below
+malariasimulation in PfPR2-10 from 2000 on, and its clinical incidence
+is 6% below over 2000-2011 and 16% below over 2012-2024. Prevalence
+there is only 1-2%, so these are small absolute differences, and three
+seeds cannot tell how much of them is noise.</p>
 </div>
 <div class="section level3">
 <h3 id="over-time">Over time<a class="anchor" aria-label="anchor" href="#over-time"></a>
@@ -401,8 +421,9 @@ EIR was calibrated to).</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">plot_runs</span><span class="op">(</span><span class="st">"clinical_05"</span>, <span class="st">"Clinical cases per child under 5 per year"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="SiteFiles_files/figure-html/incidence-05-1.png"><!-- --></p>
-<p>A <code>magenta</code> run took about 35 minutes, and a
-malariasimulation run about 19 minutes (50,000 people, 45 years).</p>
+<p>A <code>magenta</code> run took about 20 minutes in Nyandarua rural
+and 45 in Busia urban, and a malariasimulation run about 19 minutes
+(50,000 people, 45 years).</p>
 </div>
 </div>
 <div class="section level2">

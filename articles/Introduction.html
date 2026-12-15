@@ -31,7 +31,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">magenta</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.6.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.6.1</span>
       </span>
     </div>
 
@@ -106,7 +106,7 @@
       <h1 data-toc-skip>How to use magenta</h1>
                         <h4 data-toc-skip class="author">OJ Watson</h4>
             
-            <h4 data-toc-skip class="date">2026-11-11</h4>
+            <h4 data-toc-skip class="date">2026-12-15</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/OJWatson/magenta/blob/master/vignettes/Introduction.Rmd" class="external-link"><code>vignettes/Introduction.Rmd</code></a></small>
       <div class="hidden name"><code>Introduction.Rmd</code></div>
@@ -153,17 +153,19 @@ state.</p>
 seasonality for a population of 10,000.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">out1</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pipeline.html">pipeline</a></span><span class="op">(</span>EIR <span class="op">=</span> <span class="fl">1</span>, years <span class="op">=</span> <span class="fl">10</span>, N <span class="op">=</span> <span class="fl">10000</span><span class="op">)</span></span>
-<span><span class="co">## Seed set to 64577481</span></span>
-<span><span class="co">## magenta v1.3.7</span></span></code></pre></div>
+<span><span class="co">## Seed set to 685190143</span></span>
+<span><span class="co">## magenta v1.6.1</span></span></code></pre></div>
 <p>By default, magenta will run the simulation for the entire duration
 and return a few summaries of the human population at the end of the 10
 years, which are stored within the <code>Loggers</code> list in
 <code>out</code>. For example, the human proportions in each infection
-state are the last 6 elements in <code>Loggers</code>.</p>
+state are the elements <code>S</code>, <code>D</code>, <code>A</code>,
+<code>U</code>, <code>T</code> and <code>P</code> of
+<code>Loggers</code>.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="va">out1</span><span class="op">$</span><span class="va">Loggers</span>, <span class="fl">6</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">##           S           D          A          U            T           P</span></span>
-<span><span class="co">## 1 0.8638804 0.001478986 0.09133666 0.03766203 0.0009935616 0.004648384</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">out1</span><span class="op">$</span><span class="va">Loggers</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"S"</span>, <span class="st">"D"</span>, <span class="st">"A"</span>, <span class="st">"U"</span>, <span class="st">"T"</span>, <span class="st">"P"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="co">##           S           D         A          U           T           P</span></span>
+<span><span class="co">## 1 0.8426947 0.001920548 0.1036143 0.04471534 0.001284493 0.005770603</span></span></code></pre></div>
 <p>(See the <a href="Loggers.html">model output vignette</a> for more
 info about what is returned in Loggers.)</p>
 <p>If we want to save information about the model state over time we set
@@ -176,7 +178,7 @@ simualtion at monthly intervals:</p>
 <span>                 update_save <span class="op">=</span> <span class="cn">TRUE</span>, update_length <span class="op">=</span> <span class="fl">30</span>,</span>
 <span>                 seed <span class="op">=</span> <span class="fl">123456789L</span><span class="op">)</span></span>
 <span><span class="co">## Seed set to 123456789</span></span>
-<span><span class="co">## magenta v1.3.7</span></span>
+<span><span class="co">## magenta v1.6.1</span></span>
 <span><span class="co">## Starting Stochastic Simulation for 10 years</span></span></code></pre></div>
 <p>When doing <code>update_save</code> we now get a progress bar for the
 simulation and the returned object <code>out</code> is now a list where
@@ -207,7 +209,7 @@ simulation run as an attribute <code>meta</code>.</p>
 <span><span class="co">## pipeline(EIR = 1, N = 10000, years = 10, update_length = 30, </span></span>
 <span><span class="co">##     update_save = TRUE, seed = 123456789L)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">meta</span><span class="op">$</span><span class="va">version</span><span class="op">)</span></span>
-<span><span class="co">## [1] '1.3.7'</span></span></code></pre></div>
+<span><span class="co">## [1] '1.6.1'</span></span></code></pre></div>
 <p><code>magenta</code> primarily characterises parasite populations in
 terms of a genetic barcode, in which the barcode is a vector of bits
 representing whether the parasite possesses the major or minor allele at
@@ -221,7 +223,7 @@ element.</p>
 <span>                 human_only_full_save <span class="op">=</span> <span class="cn">TRUE</span>, </span>
 <span>                 seed <span class="op">=</span> <span class="fl">123456789L</span><span class="op">)</span></span>
 <span><span class="co">## Seed set to 123456789</span></span>
-<span><span class="co">## magenta v1.3.7</span></span>
+<span><span class="co">## magenta v1.6.1</span></span>
 <span><span class="co">## Starting Stochastic Simulation for 10 years</span></span></code></pre></div>
 <p>We can now look at what is returned in the last list element.</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
@@ -245,8 +247,8 @@ their ages, as well as the parasite strain information:</p>
 <span><span class="va">out3</span><span class="op">[[</span><span class="va">n</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">Strain_barcode_vectors</span><span class="op">[</span><span class="va">i</span><span class="op">]</span></span>
 <span><span class="co">## [[1]]</span></span>
 <span><span class="co">## [[1]][[1]]</span></span>
-<span><span class="co">##  [1]  TRUE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE  TRUE FALSE  TRUE</span></span>
-<span><span class="co">## [13] FALSE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE  TRUE FALSE  TRUE FALSE</span></span></code></pre></div>
+<span><span class="co">##  [1] FALSE  TRUE FALSE  TRUE FALSE FALSE  TRUE  TRUE  TRUE FALSE FALSE  TRUE</span></span>
+<span><span class="co">## [13] FALSE FALSE  TRUE FALSE  TRUE FALSE  TRUE FALSE  TRUE FALSE  TRUE  TRUE</span></span></code></pre></div>
 <p>Above we have found the first individual who is infected and returned
 the barcodes for each parasite strain the individual has. For example,
 this individual had one parasite strain, as only one parasite barcode is
@@ -265,10 +267,10 @@ individual with the most amoutn of strains:</p>
 <code class="sourceCode R"><span></span>
 <span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/which.min.html" class="external-link">which.max</a></span><span class="op">(</span><span class="va">n_strains</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">message</a></span><span class="op">(</span><span class="st">"Individual "</span>, <span class="va">m</span>, <span class="st">" has "</span>, <span class="va">n_strains</span><span class="op">[</span><span class="va">m</span><span class="op">]</span>, <span class="st">" strains"</span><span class="op">)</span></span>
-<span><span class="co">## Individual 9109 has 17 strains</span></span>
+<span><span class="co">## Individual 9077 has 16 strains</span></span>
 <span><span class="va">un</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">out3</span><span class="op">[[</span><span class="va">n</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">Strain_barcode_vectors</span><span class="op">[[</span><span class="va">m</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">message</a></span><span class="op">(</span><span class="st">"Individual "</span>, <span class="va">m</span>, <span class="st">" has "</span>, <span class="va">un</span>, <span class="st">" unique strains"</span><span class="op">)</span></span>
-<span><span class="co">## Individual 9109 has 16 unique strains</span></span></code></pre></div>
+<span><span class="co">## Individual 9077 has 12 unique strains</span></span></code></pre></div>
 <p>The reason we also return the age and the detection immunity,
 <code>ID</code>, is that these are useful for when we want to estimate
 the COI in terms of what strains are likely to be observed based on
@@ -296,7 +298,7 @@ human and mosquito population:</p>
 <span>                 full_save <span class="op">=</span> <span class="cn">TRUE</span>, </span>
 <span>                 seed <span class="op">=</span> <span class="fl">123456789L</span><span class="op">)</span></span>
 <span><span class="co">## Seed set to 123456789</span></span>
-<span><span class="co">## magenta v1.3.7</span></span>
+<span><span class="co">## magenta v1.6.1</span></span>
 <span><span class="co">## Starting Stochastic Simulation for 10 years</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">out4</span><span class="op">[[</span><span class="va">n</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="co">## [1] "population_List"                    "populations_event_and_strains_List"</span></span>
@@ -342,7 +344,7 @@ each update with <code>human_update_save</code>:</p>
 <span>                 full_save <span class="op">=</span> <span class="cn">TRUE</span>, </span>
 <span>                 seed <span class="op">=</span> <span class="fl">123456789L</span><span class="op">)</span></span>
 <span><span class="co">## Seed set to 123456789</span></span>
-<span><span class="co">## magenta v1.3.7</span></span>
+<span><span class="co">## magenta v1.6.1</span></span>
 <span><span class="co">## Starting Stochastic Simulation for 10 years</span></span></code></pre></div>
 <p>From this we could then calculate the population COI at each monthly
 interval amongst other genetic traits. However, saving all this
@@ -357,7 +359,7 @@ request for the information to be summarised using
 <span>                 full_save <span class="op">=</span> <span class="cn">TRUE</span>, </span>
 <span>                 seed <span class="op">=</span> <span class="fl">123456789L</span><span class="op">)</span></span>
 <span><span class="co">## Seed set to 123456789</span></span>
-<span><span class="co">## magenta v1.3.7</span></span>
+<span><span class="co">## magenta v1.6.1</span></span>
 <span><span class="co">## Starting Stochastic Simulation for 10 years</span></span></code></pre></div>
 <p>When saving summaries of the genetic information, the mean COI, %
 polygenomic infections, % unique barcodes and coefficient of uniqueness
@@ -372,18 +374,18 @@ stored:</p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">out6</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">summary_coi</span></span>
 <span><span class="co">##       age_bin     clinical    N     mean</span></span>
-<span><span class="co">## 1  (-0.001,5] Asymptomatic  140 3.807143</span></span>
-<span><span class="co">## 2  (-0.001,5]     Clinical    3 1.000000</span></span>
-<span><span class="co">## 3  (-0.001,5]            P    3 0.000000</span></span>
-<span><span class="co">## 4  (-0.001,5]            S 2084 0.000000</span></span>
-<span><span class="co">## 5      (5,15] Asymptomatic  416 2.951923</span></span>
-<span><span class="co">## 6      (5,15]     Clinical    7 1.000000</span></span>
-<span><span class="co">## 7      (5,15]            P   18 0.000000</span></span>
-<span><span class="co">## 8      (5,15]            S 2467 0.000000</span></span>
-<span><span class="co">## 9    (15,100] Asymptomatic  893 2.883539</span></span>
-<span><span class="co">## 10   (15,100]     Clinical   11 1.272727</span></span>
-<span><span class="co">## 11   (15,100]            P   23 0.000000</span></span>
-<span><span class="co">## 12   (15,100]            S 3935 0.000000</span></span></code></pre></div>
+<span><span class="co">## 1  (-0.001,5] Asymptomatic  148 3.364865</span></span>
+<span><span class="co">## 2  (-0.001,5]     Clinical    1 2.000000</span></span>
+<span><span class="co">## 3  (-0.001,5]            P    6 0.000000</span></span>
+<span><span class="co">## 4  (-0.001,5]            S 2043 0.000000</span></span>
+<span><span class="co">## 5      (5,15] Asymptomatic  405 2.896296</span></span>
+<span><span class="co">## 6      (5,15]     Clinical   10 2.100000</span></span>
+<span><span class="co">## 7      (5,15]            P   28 0.000000</span></span>
+<span><span class="co">## 8      (5,15]            S 2478 0.000000</span></span>
+<span><span class="co">## 9    (15,100] Asymptomatic  924 2.953463</span></span>
+<span><span class="co">## 10   (15,100]     Clinical   16 1.937500</span></span>
+<span><span class="co">## 11   (15,100]            P   34 0.000000</span></span>
+<span><span class="co">## 12   (15,100]            S 3907 0.000000</span></span></code></pre></div>
 <p>We can then plot the population mean COI over time as follows, using
 the last 100 values after an approximate burnin period:</p>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
@@ -413,7 +415,7 @@ population level allele frequencey as well:</p>
 <span>                 full_save <span class="op">=</span> <span class="cn">TRUE</span>, </span>
 <span>                 seed <span class="op">=</span> <span class="fl">123456789L</span><span class="op">)</span></span>
 <span><span class="co">## Seed set to 123456789</span></span>
-<span><span class="co">## magenta v1.3.7</span></span>
+<span><span class="co">## magenta v1.6.1</span></span>
 <span><span class="co">## Starting Stochastic Simulation for 10 years</span></span></code></pre></div>
 <p>And we can look at these over time:</p>
 <div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
@@ -434,17 +436,17 @@ and states:</p>
 <span>                 full_save <span class="op">=</span> <span class="cn">TRUE</span>, </span>
 <span>                 seed <span class="op">=</span> <span class="fl">123456789L</span><span class="op">)</span></span>
 <span><span class="co">## Seed set to 123456789</span></span>
-<span><span class="co">## magenta v1.3.7</span></span>
+<span><span class="co">## magenta v1.6.1</span></span>
 <span><span class="co">## Starting Stochastic Simulation for 10 years</span></span>
 <span></span>
 <span><span class="va">out8</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">summary_coi</span></span>
 <span><span class="co">##      age_bin     clinical   N     mean</span></span>
-<span><span class="co">## 1 (-0.001,5] Asymptomatic 140 3.807143</span></span>
-<span><span class="co">## 2 (-0.001,5]     Clinical   3 1.000000</span></span>
-<span><span class="co">## 3     (5,15] Asymptomatic 416 2.951923</span></span>
-<span><span class="co">## 4     (5,15]     Clinical   7 1.000000</span></span>
-<span><span class="co">## 5   (15,100] Asymptomatic 893 2.883539</span></span>
-<span><span class="co">## 6   (15,100]     Clinical  11 1.272727</span></span></code></pre></div>
+<span><span class="co">## 1 (-0.001,5] Asymptomatic 148 3.364865</span></span>
+<span><span class="co">## 2 (-0.001,5]     Clinical   1 2.000000</span></span>
+<span><span class="co">## 3     (5,15] Asymptomatic 405 2.896296</span></span>
+<span><span class="co">## 4     (5,15]     Clinical  10 2.100000</span></span>
+<span><span class="co">## 5   (15,100] Asymptomatic 924 2.953463</span></span>
+<span><span class="co">## 6   (15,100]     Clinical  16 1.937500</span></span></code></pre></div>
 <p>The next is by providing your own update function as
 <code>update_save_func</code>. Have a look at the code for
 <code>update_saves</code> to see the style required.</p>
@@ -466,7 +468,7 @@ be provided as vector that dictate the annual coverage.</p>
 <span>                 update_length <span class="op">=</span> <span class="fl">30</span>, </span>
 <span>                 seed <span class="op">=</span> <span class="fl">123456789L</span><span class="op">)</span></span>
 <span><span class="co">## Seed set to 123456789</span></span>
-<span><span class="co">## magenta v1.3.7</span></span>
+<span><span class="co">## magenta v1.6.1</span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Running Deterministic Model for 20 years</span></span>
 <span><span class="co">## Starting Stochastic Simulation for 20 years</span></span>
@@ -506,7 +508,7 @@ assumes a closed population and is also the default space option.</p>
 <span>                 full_save <span class="op">=</span> <span class="cn">TRUE</span>, </span>
 <span>                 seed <span class="op">=</span> <span class="fl">123456789L</span><span class="op">)</span></span>
 <span><span class="co">## Seed set to 123456789</span></span>
-<span><span class="co">## magenta v1.3.7</span></span>
+<span><span class="co">## magenta v1.6.1</span></span>
 <span><span class="co">## Starting Stochastic Simulation for 25 years</span></span></code></pre></div>
 <p>We can see this process again by plotting the barcode frequency over
 time for the fist n-1 elements (as the last list element will not
@@ -543,7 +545,7 @@ equilibrium is reached and barcode fixation does not occur.</p>
 <span>                 full_save <span class="op">=</span> <span class="cn">TRUE</span>, </span>
 <span>                 seed <span class="op">=</span> <span class="fl">123456789L</span><span class="op">)</span></span>
 <span><span class="co">## Seed set to 123456789</span></span>
-<span><span class="co">## magenta v1.3.7</span></span>
+<span><span class="co">## magenta v1.6.1</span></span>
 <span><span class="co">## Starting Stochastic Simulation for 25 years</span></span>
 <span></span>
 <span><span class="va">pos</span> <span class="op">&lt;-</span> <span class="fl">1</span><span class="op">:</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">out11</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span></span>
@@ -554,28 +556,50 @@ equilibrium is reached and barcode fixation does not occur.</p>
 <div class="section level3">
 <h3 id="seasonality-and-specific-locations">Seasonality and Specific Locations<a class="anchor" aria-label="anchor" href="#seasonality-and-specific-locations"></a>
 </h3>
-<p>Included in <code>magenta</code> are the historic interventions and
-seasonality profiles for admin level one regions in sub-Saharan African
-countries. These can then be used to draw up the required parameter sets
-for a given region. E.g. to simulate for Kinsasha from 1980:2015</p>
+<p><code>magenta</code> can be set up for a real place in two ways.
+Neither is guaranteed to reproduce a place’s observed prevalence, so
+check a run against data before using it.</p>
+<ol style="list-style-type: decimal">
+<li>
+<strong>Admin regions shipped with <code>magenta</code>.</strong>
+<code>magenta</code> includes historic interventions (treatment, bed net
+and IRS coverage), seasonality profiles and importation for admin level
+one regions in sub-Saharan Africa. The EIR is set from one year’s
+prevalence with a simple heuristic, and nets use <code>magenta</code>’s
+default efficacy, with no insecticide resistance and nets treated as new
+at the start of each year (the <code>"breakpoint"</code> clock in
+<code><a href="../reference/model_param_list_create.html">model_param_list_create()</a></code>). This is the approach shown
+below.</li>
+<li>
+<strong>Imperial malariasimulation site files.</strong>
+<code><a href="../reference/site_to_pipeline.html">site_to_pipeline()</a></code> takes one unit of a site file, with the
+EIR calibrated by foresite, the site’s seasonality, treatment and IRS,
+the net use malariasimulation realises from the site’s net
+distributions, and net efficacy at the unit’s pyrethroid resistance.
+Runs set up this way are close to malariasimulation run from the same
+site file. This is described in <a href="SiteFiles.html">Running from a
+site file</a>.</li>
+</ol>
+<p>E.g. to simulate for Zaire province in Angola from 1980 to 2015 from
+the shipped admin region data:</p>
 <div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span></span>
 <span><span class="co"># set up the years</span></span>
 <span><span class="va">year_range</span> <span class="op">&lt;-</span> <span class="fl">1980</span><span class="op">:</span><span class="fl">2015</span></span>
 <span></span>
 <span><span class="co"># grab the interventions for region of interest</span></span>
-<span><span class="va">country</span> <span class="op">&lt;-</span> <span class="st">"Democratic Republic of the Congo"</span></span>
-<span><span class="va">admin</span> <span class="op">&lt;-</span> <span class="st">"Kinshasa"</span></span>
+<span><span class="va">country</span> <span class="op">&lt;-</span> <span class="st">"Angola"</span></span>
+<span><span class="va">admin</span> <span class="op">&lt;-</span> <span class="st">"Zaire"</span></span>
 <span><span class="va">ints</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/intervention_grab.html">intervention_grab</a></span><span class="op">(</span>country <span class="op">=</span> <span class="va">country</span>, </span>
 <span>                          admin <span class="op">=</span> <span class="va">admin</span>,</span>
 <span>                          year_range <span class="op">=</span> <span class="va">year_range</span><span class="op">)</span></span>
-<span><span class="co">## Requested: Kinshasa, Democratic Republic of the Congo</span></span>
-<span><span class="co">## Returned: Kinshasa, Democratic Republic of the Congo</span></span>
+<span><span class="co">## Requested: Zaire, Angola</span></span>
+<span><span class="co">## Returned: Zaire, Angola</span></span>
 <span></span>
 <span><span class="co"># grab the importation from the migration model</span></span>
 <span><span class="va">spl</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/spl_grab.html">spl_grab</a></span><span class="op">(</span><span class="va">country</span>, <span class="va">admin</span>, <span class="va">year_range</span><span class="op">)</span></span>
-<span><span class="co">## Requested: Kinshasa, Democratic Republic of the Congo</span></span>
-<span><span class="co">## Returned: Kinshasa_City, Democratic Republic of the Congo</span></span>
+<span><span class="co">## Requested: Zaire, Angola</span></span>
+<span><span class="co">## Returned: Zaire, Angola</span></span>
 <span></span>
 <span><span class="co"># get the intervention parmeters</span></span>
 <span><span class="va">ft</span> <span class="op">&lt;-</span> <span class="va">ints</span><span class="op">$</span><span class="va">ft</span></span>
@@ -590,7 +614,7 @@ for a given region. E.g. to simulate for Kinsasha from 1980:2015</p>
 <span><span class="co"># work out the EIR for the prevalence in year 2000 (i.e. pre interventions)</span></span>
 <span><span class="va">pfpr_micro</span> <span class="op">&lt;-</span> <span class="va">MAP</span><span class="op">$</span><span class="va">X2000</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.html" class="external-link">which</a></span><span class="op">(</span><span class="va">MAP</span><span class="op">$</span><span class="va">Name</span><span class="op">==</span><span class="va">admin</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="va">EIR</span> <span class="op">&lt;-</span> <span class="fu">magenta</span><span class="fu">:::</span><span class="fu"><a href="../reference/pfpr_to_eir_heuristic.html">pfpr_to_eir_heuristic</a></span><span class="op">(</span>ft <span class="op">=</span> <span class="fl">0</span>, PfPR_micro <span class="op">=</span> <span class="va">pfpr_micro</span><span class="op">)</span></span>
-<span><span class="co">## 0.00152858753907675</span></span>
+<span><span class="co">## 0.00603836927160417</span></span>
 <span></span>
 <span><span class="co"># run the simulation</span></span>
 <span><span class="va">out12</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pipeline.html">pipeline</a></span><span class="op">(</span></span>
@@ -612,11 +636,9 @@ for a given region. E.g. to simulate for Kinsasha from 1980:2015</p>
 <span>  summary_saves_only <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span><span class="op">)</span></span>
 <span><span class="co">## Seed set to 693175740</span></span>
-<span><span class="co">## magenta v1.3.7</span></span>
-<span><span class="co">## Requested: Kinshasa, Democratic Republic of the Congo</span></span>
-<span><span class="co">## Returned: Kinshasa, Democratic Republic of the Congo</span></span>
-<span><span class="co">## Requested: Kinshasa, Democratic Republic of the Congo</span></span>
-<span><span class="co">## Returned: Kinshasa, Democratic Republic of the Congo</span></span>
+<span><span class="co">## magenta v1.6.1</span></span>
+<span><span class="co">## Requested: Zaire, Angola</span></span>
+<span><span class="co">## Returned: Zaire, Angola</span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## Running Deterministic Model for 36 years</span></span>
 <span><span class="co">## Starting Stochastic Simulation for 36 years</span></span>
@@ -644,7 +666,17 @@ being used are the correct parameters. However, you can use
 <code>use_historic_interventions</code> as <code>TRUE</code> and provide
 the year range and <code>pipeline</code> will conduct the above
 parameter searching for you.</p>
-<p>As an aside, <code>magenta</code> has a multitude of little helped
+<p>This is not a fit: only the EIR is set, from the 2000 prevalence.
+Here the run matches the Malaria Atlas Project estimates until nets come
+in from 2007 and falls with them, but from 2011 the estimates keep
+falling while the run levels off, ending about 0.1 above them. Elsewhere
+the same set-up can fall well below the estimates (e.g. Kinshasa, where
+the default nets, with no resistance and always less than a year old,
+take prevalence much lower) or lag behind them (where prevalence fell
+before the shipped net coverage rose). For a place with a site file,
+<code><a href="../reference/site_to_pipeline.html">site_to_pipeline()</a></code> gives net coverage and efficacy that are
+closer to what was calibrated.</p>
+<p>As an aside, <code>magenta</code> has a multitude of little helper
 functions like <code>microscopy_detected</code> that are not exported
 currently, due to their use in mainly assisting downstream analysis
 rather than being for simulation directly.</p>
@@ -685,7 +717,7 @@ initialised:</p>
 <span>                  full_save <span class="op">=</span> <span class="cn">TRUE</span>, </span>
 <span>                  seed <span class="op">=</span> <span class="fl">123456789L</span><span class="op">)</span></span>
 <span><span class="co">## Seed set to 123456789</span></span>
-<span><span class="co">## magenta v1.3.7</span></span>
+<span><span class="co">## magenta v1.6.1</span></span>
 <span><span class="co">## Set Up Grab</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">out13</span><span class="op">)</span></span>
@@ -803,8 +835,8 @@ simulation to begin with:</p>
 <code class="sourceCode R"><span></span>
 <span><span class="va">last_infected</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="va">strains</span>,<span class="fl">1</span><span class="op">)</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span>
 <span><span class="fu">magenta</span><span class="fu">:::</span><span class="fu">convert_ibd_barcode</span><span class="op">(</span><span class="va">last_infected</span><span class="op">[[</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">last_infected</span><span class="op">)</span><span class="op">]</span><span class="op">]</span>, nl <span class="op">=</span> <span class="fl">24</span><span class="op">)</span></span>
-<span><span class="co">##  [1] 607 607 607 607 607 607 607 607 607 607 607 607 607 607 607 607 607 607 607</span></span>
-<span><span class="co">## [20] 607 607 607 607 607</span></span></code></pre></div>
+<span><span class="co">##  [1] 593 593 593 593 593 593 593 593 593 593 593 593 593 593 593 593 593 593 593</span></span>
+<span><span class="co">## [20] 593 593 593 593 593</span></span></code></pre></div>
 <p>Clearly <code>2^20</code> will be plenty, even if we add in
 substantial importation, with importation in the IBD model importing the
 next integer barcode, i.e. <code>rep(608, 24)</code>. Just remember you
@@ -828,7 +860,7 @@ the end of the simulation to make sure we allocated sufficient bits.</p>
 <span>                  full_save <span class="op">=</span> <span class="cn">TRUE</span>, </span>
 <span>                  seed <span class="op">=</span> <span class="fl">123456789L</span><span class="op">)</span></span>
 <span><span class="co">## Seed set to 123456789</span></span>
-<span><span class="co">## magenta v1.3.7</span></span>
+<span><span class="co">## magenta v1.6.1</span></span>
 <span><span class="co">## Starting Stochastic Simulation for 10 years</span></span>
 <span></span>
 <span><span class="va">l</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">out14</span><span class="op">)</span></span>
@@ -841,7 +873,7 @@ the end of the simulation to make sure we allocated sufficient bits.</p>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="va">converted_barcodes</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co">## [1] 9026</span></span></code></pre></div>
+<span><span class="co">## [1] 12528</span></span></code></pre></div>
 <p>Definitely plenty.</p>
 <p>As when simulating normal barcodes, a summary of the genetics is made
 at each update interval. For simulations of IBD, we save the population
@@ -852,30 +884,32 @@ the population into clinical infection and age groups:</p>
 <div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">out14</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">summary_ibd</span></span>
 <span><span class="co">##       age_bin     clinical  N         mean</span></span>
-<span><span class="co">## 1  (-0.001,5] Asymptomatic 14 0.0001123091</span></span>
-<span><span class="co">## 2  (-0.001,5]     Clinical  1 0.0062893082</span></span>
-<span><span class="co">## 3  (-0.001,5]            P  0          NaN</span></span>
-<span><span class="co">## 4  (-0.001,5]            S  0          NaN</span></span>
-<span><span class="co">## 5      (5,15] Asymptomatic 27 0.0001946059</span></span>
-<span><span class="co">## 6      (5,15]     Clinical  1 0.0018343816</span></span>
+<span><span class="co">## 1  (-0.001,5] Asymptomatic 17 0.0003699593</span></span>
+<span><span class="co">## 2  (-0.001,5]            P  0          NaN</span></span>
+<span><span class="co">## 3  (-0.001,5]            S  0          NaN</span></span>
+<span><span class="co">## 4      (5,15] Asymptomatic 32 0.0004559345</span></span>
+<span><span class="co">## 5      (5,15]     Clinical  1 0.0000000000</span></span>
+<span><span class="co">## 6      (5,15]            P  0          NaN</span></span>
 <span><span class="co">## 7      (5,15]            S  0          NaN</span></span>
-<span><span class="co">## 8    (15,100] Asymptomatic 62 0.0002600948</span></span>
-<span><span class="co">## 9    (15,100]            P  0          NaN</span></span>
-<span><span class="co">## 10   (15,100]            S  0          NaN</span></span></code></pre></div>
+<span><span class="co">## 8    (15,100] Asymptomatic 58 0.0002688318</span></span>
+<span><span class="co">## 9    (15,100]     Clinical  1 0.0074685535</span></span>
+<span><span class="co">## 10   (15,100]            P  0          NaN</span></span>
+<span><span class="co">## 11   (15,100]            S  0          NaN</span></span></code></pre></div>
 <p>And for iIBD:</p>
 <div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">out14</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">$</span><span class="va">summary_within_ibd</span></span>
-<span><span class="co">##       age_bin     clinical  N mean</span></span>
-<span><span class="co">## 1  (-0.001,5] Asymptomatic  8    0</span></span>
-<span><span class="co">## 2  (-0.001,5]     Clinical  0  NaN</span></span>
-<span><span class="co">## 3  (-0.001,5]            P  0  NaN</span></span>
-<span><span class="co">## 4  (-0.001,5]            S  0  NaN</span></span>
-<span><span class="co">## 5      (5,15] Asymptomatic 19    0</span></span>
-<span><span class="co">## 6      (5,15]     Clinical  0  NaN</span></span>
-<span><span class="co">## 7      (5,15]            S  0  NaN</span></span>
-<span><span class="co">## 8    (15,100] Asymptomatic 23    0</span></span>
-<span><span class="co">## 9    (15,100]            P  0  NaN</span></span>
-<span><span class="co">## 10   (15,100]            S  0  NaN</span></span></code></pre></div>
+<span><span class="co">##       age_bin     clinical  N       mean</span></span>
+<span><span class="co">## 1  (-0.001,5] Asymptomatic 10 0.00000000</span></span>
+<span><span class="co">## 2  (-0.001,5]            P  0        NaN</span></span>
+<span><span class="co">## 3  (-0.001,5]            S  0        NaN</span></span>
+<span><span class="co">## 4      (5,15] Asymptomatic 22 0.04924242</span></span>
+<span><span class="co">## 5      (5,15]     Clinical  0        NaN</span></span>
+<span><span class="co">## 6      (5,15]            P  0        NaN</span></span>
+<span><span class="co">## 7      (5,15]            S  0        NaN</span></span>
+<span><span class="co">## 8    (15,100] Asymptomatic 25 0.00000000</span></span>
+<span><span class="co">## 9    (15,100]     Clinical  0        NaN</span></span>
+<span><span class="co">## 10   (15,100]            P  0        NaN</span></span>
+<span><span class="co">## 11   (15,100]            S  0        NaN</span></span></code></pre></div>
 <p>Note how the denominator is different between the two measures. This
 is because iIBD is the comparison of IBD (same integer at a given locus)
 of the strains within an individual. Thus if an individual is only

@@ -20,7 +20,7 @@ calibrated EIR without its own fitting."><!-- mathjax --><script src="https://cd
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">magenta</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.6.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.6.1</span>
       </span>
     </div>
 
@@ -163,8 +163,11 @@ divide 365. Default = 365</p></dd>
     <code>burnin_interventions = "none"</code> the burn-in has no treatment, ITNs or
     IRS (so the starting equilibrium is at ft = 0); with <code>"first"</code> it
     holds the first year's values.</p></li>
-<li><p>Yearly interventions: <code>itn_cov</code> is the site's ITN use,
-    <code>irs_cov</code> the site's IRS coverage times <code>irs_scale</code> (0.75, the
+<li><p>Yearly interventions: <code>itn_cov</code> is the ITN use that
+    malariasimulation realises from the site's net distributions, which is
+    lower than the site's stated use when there are several distributions a
+    year (the site's EIR is calibrated at the realised use). Without
+    distributions in the site it is the site's use. <code>irs_cov</code> is the site's IRS coverage times <code>irs_scale</code> (0.75, the
     adjustment malariasimulation runs apply), and <code>ft</code> from
     <code><a href="site_ft.html">site_ft</a></code> with <code>drug_list</code>. Years missing from the site
     are 0.</p></li>
@@ -174,11 +177,12 @@ divide 365. Default = 365</p></dd>
     site years weighted by ITN use (magenta has one net efficacy for the whole
     run). The ITN half-life is <code>gamman * log(2)</code> (malariasimulation's
     decay is <code>exp(-t / gamman)</code>), and nets are aged with the "constant"
-    clock over a life of the site's retention half-life (see
-    <code>itn_decay_clock</code> in <code><a href="model_param_list_create.html">model_param_list_create</a></code>). This is
-    the mean efficacy of nets in use when nets are topped up every year to
-    hold use steady, as the site's yearly distributions do. Without a
-    retention half-life the net life is 3 years.</p></li>
+    clock (see <code>itn_decay_clock</code> in
+    <code><a href="model_param_list_create.html">model_param_list_create</a></code>) over a net life
+    (<code>ITN_interval</code>) chosen so that the mean efficacy equals that of the
+    nets in use in malariasimulation, averaged over the site years. Without
+    distributions in the site the net life is the site's retention half-life,
+    or 3 years if the site has none.</p></li>
 <li><p>Vectors: <code>Q0</code>, <code>bites_Bed</code>, <code>bites_Indoors</code> and
     <code>mu0</code> are the species means (weighted by <code>prop</code>) of <code>Q0</code>,
     <code>phi_bednets</code>, <code>phi_indoors</code> and <code>mum</code>.</p></li>
