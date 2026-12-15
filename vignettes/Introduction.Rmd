@@ -435,7 +435,12 @@ matplot(plafs)
 
 ### Seasonality and Specific Locations
 
-Included in `magenta` are the historic interventions and seasonality profiles for admin level one regions in sub-Saharan African countries. These can then be used to draw up the required parameter sets for a given region. E.g. to simulate for Kinsasha from 1980:2015
+`magenta` can be set up for a real place in two ways. Neither is guaranteed to reproduce a place's observed prevalence, so check a run against data before using it.
+
+1. **Admin regions shipped with `magenta`.** `magenta` includes historic interventions (treatment, bed net and IRS coverage), seasonality profiles and importation for admin level one regions in sub-Saharan Africa. The EIR is set from one year's prevalence with a simple heuristic, and nets use `magenta`'s default efficacy, with no insecticide resistance and nets treated as new at the start of each year (the `"breakpoint"` clock in `model_param_list_create()`). This is the approach shown below.
+2. **Imperial malariasimulation site files.** `site_to_pipeline()` takes one unit of a site file, with the EIR calibrated by foresite, the site's seasonality, treatment and IRS, the net use malariasimulation realises from the site's net distributions, and net efficacy at the unit's pyrethroid resistance. Runs set up this way are close to malariasimulation run from the same site file. This is described in [Running from a site file](SiteFiles.html).
+
+E.g. to simulate for Kinshasa from 1980 to 2015 from the shipped admin region data:
 
 
 ``` r
@@ -520,6 +525,8 @@ points(2000:2015, map_prev)
 ![](Introduction_files/figure-html/country-example-1.png)<!-- -->
 
 The above is similar to how the model fitting simulations were laid out and it gives the user a chance to check that the parameter sets being used are the correct parameters. However, you can use `use_historic_interventions` as `TRUE` and provide the year range and `pipeline` will conduct the above parameter searching for you.
+
+This is not a fit: only the EIR is set, from the 2000 prevalence, and the run matches the Malaria Atlas Project estimates until nets come in from 2008. After that it falls below them, because the default nets have no resistance and are always less than a year old, and since version 1.6.0 nets lower the number of mosquitoes and the share of their bites taken on people as they do in `magenta`'s deterministic model, which falls just as far with these inputs. Before 1.6.0 the individual model gave nets too little effect, which happened to match these estimates more closely. For a place with a site file, `site_to_pipeline()` gives net coverage and efficacy that are closer to what was calibrated.
 
 As an aside, `magenta` has a multitude of little helped functions like `microscopy_detected` that are not exported currently, due to their use in mainly assisting downstream analysis rather than being for simulation directly. 
 
