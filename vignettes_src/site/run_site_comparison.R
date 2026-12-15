@@ -71,6 +71,7 @@ site <- do.call(rbind, lapply(units, function(u) {
              site_pfpr = pick(s$prevalence, "pfpr"),
              tx_cov = pick(s$interventions$treatment$implementation, "tx_cov"),
              itn_use = pick(s$interventions$itn$use, "itn_use"),
+             itn_realised = magenta:::site_itn_use(s$interventions$itn, years)$use,
              irs_cov = pick(s$interventions$irs$implementation, "irs_cov"),
              eir = s$eir$eir[s$eir$sp == "pf"])
 }))

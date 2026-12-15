@@ -1,3 +1,17 @@
+## magenta 1.6.1
+
+* `microscopy_detected()` now counts ages 2 to 10. Its lower age bound called
+  `age_brackets()` instead of indexing the argument, so it counted ages 0 to 10.
+* `site_to_pipeline()` sets `itn_cov` to the net use malariasimulation realises from
+  the site's net distributions, not the site's stated use. With several distributions
+  a year malariasimulation reaches only about two thirds of the stated use (Busia
+  urban 2000-2024: 0.28 against 0.42), and the site's EIR is calibrated at the
+  realised use. Since 1.6.0 gave nets their full effect, the stated use left magenta
+  well below malariasimulation from 2012 at the Kenya sites. The net life for the
+  constant clock (`ITN_interval`) is now chosen so that the mean net efficacy equals
+  that of nets in use in malariasimulation. Sites without net distributions use the
+  stated use and the retention half-life as before. Needs the netz package.
+
 ## magenta 1.6.0
 
 * Bed nets and spraying now lower the number of mosquitoes and the share of their

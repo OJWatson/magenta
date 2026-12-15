@@ -55,8 +55,11 @@ calibrated EIR without its own fitting.
     \code{burnin_interventions = "none"} the burn-in has no treatment, ITNs or
     IRS (so the starting equilibrium is at ft = 0); with \code{"first"} it
     holds the first year's values.
-  \item Yearly interventions: \code{itn_cov} is the site's ITN use,
-    \code{irs_cov} the site's IRS coverage times \code{irs_scale} (0.75, the
+  \item Yearly interventions: \code{itn_cov} is the ITN use that
+    malariasimulation realises from the site's net distributions, which is
+    lower than the site's stated use when there are several distributions a
+    year (the site's EIR is calibrated at the realised use). Without
+    distributions in the site it is the site's use. \code{irs_cov} is the site's IRS coverage times \code{irs_scale} (0.75, the
     adjustment malariasimulation runs apply), and \code{ft} from
     \code{\link{site_ft}} with \code{drug_list}. Years missing from the site
     are 0.
@@ -66,11 +69,12 @@ calibrated EIR without its own fitting.
     site years weighted by ITN use (magenta has one net efficacy for the whole
     run). The ITN half-life is \code{gamman * log(2)} (malariasimulation's
     decay is \code{exp(-t / gamman)}), and nets are aged with the "constant"
-    clock over a life of the site's retention half-life (see
-    \code{itn_decay_clock} in \code{\link{model_param_list_create}}). This is
-    the mean efficacy of nets in use when nets are topped up every year to
-    hold use steady, as the site's yearly distributions do. Without a
-    retention half-life the net life is 3 years.
+    clock (see \code{itn_decay_clock} in
+    \code{\link{model_param_list_create}}) over a net life
+    (\code{ITN_interval}) chosen so that the mean efficacy equals that of the
+    nets in use in malariasimulation, averaged over the site years. Without
+    distributions in the site the net life is the site's retention half-life,
+    or 3 years if the site has none.
   \item Vectors: \code{Q0}, \code{bites_Bed}, \code{bites_Indoors} and
     \code{mu0} are the species means (weighted by \code{prop}) of \code{Q0},
     \code{phi_bednets}, \code{phi_indoors} and \code{mum}.
