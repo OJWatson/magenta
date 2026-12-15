@@ -56,10 +56,10 @@ For example to run the model for 10 years at an EIR of 1 and no seasonality for 
 out1 <- pipeline(EIR = 1, years = 10, N = 10000)
 ```
 
-By default, magenta will run the simulation for the entire duration and return a few summaries of the human population at the end of the 10 years, which are stored within the `Loggers` list in `out`. For example, the human proportions in each infection state are the last 6 elements in `Loggers`. 
+By default, magenta will run the simulation for the entire duration and return a few summaries of the human population at the end of the 10 years, which are stored within the `Loggers` list in `out`. For example, the human proportions in each infection state are the elements `S`, `D`, `A`, `U`, `T` and `P` of `Loggers`.
 
 ```{r out-info}
-as.data.frame(tail(out1$Loggers, 6))
+as.data.frame(out1$Loggers[c("S", "D", "A", "U", "T", "P")])
 ```
 
 (See the [model output vignette](Loggers.html) for more info about what is returned in Loggers.) 

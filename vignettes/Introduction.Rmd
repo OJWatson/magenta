@@ -1,7 +1,7 @@
 ---
 title: "How to use magenta"
 author: "OJ Watson"
-date: "2026-11-11"
+date: "2026-12-15"
 output: 
   rmarkdown::html_vignette:
     fig_width: 7 
@@ -53,17 +53,17 @@ For example to run the model for 10 years at an EIR of 1 and no seasonality for 
 
 ``` r
 out1 <- pipeline(EIR = 1, years = 10, N = 10000)
-## Seed set to 64577481
-## magenta v1.3.7
+## Seed set to 955566440
+## magenta v1.6.1
 ```
 
-By default, magenta will run the simulation for the entire duration and return a few summaries of the human population at the end of the 10 years, which are stored within the `Loggers` list in `out`. For example, the human proportions in each infection state are the last 6 elements in `Loggers`. 
+By default, magenta will run the simulation for the entire duration and return a few summaries of the human population at the end of the 10 years, which are stored within the `Loggers` list in `out`. For example, the human proportions in each infection state are the elements `S`, `D`, `A`, `U`, `T` and `P` of `Loggers`.
 
 
 ``` r
-as.data.frame(tail(out1$Loggers, 6))
-##           S           D          A          U            T           P
-## 1 0.8638804 0.001478986 0.09133666 0.03766203 0.0009935616 0.004648384
+as.data.frame(out1$Loggers[c("S", "D", "A", "U", "T", "P")])
+##           S           D         A          U           T           P
+## 1 0.8411441 0.001951452 0.1042531 0.04545951 0.001284767 0.005907068
 ```
 
 (See the [model output vignette](Loggers.html) for more info about what is returned in Loggers.) 
@@ -76,7 +76,7 @@ out2 <- pipeline(EIR = 1, years = 10, N = 10000,
                  update_save = TRUE, update_length = 30,
                  seed = 123456789L)
 ## Seed set to 123456789
-## magenta v1.3.7
+## magenta v1.6.1
 ## Starting Stochastic Simulation for 10 years
 ```
 
@@ -103,7 +103,7 @@ print(meta$call)
 ## pipeline(EIR = 1, N = 10000, years = 10, update_length = 30, 
 ##     update_save = TRUE, seed = 123456789L)
 print(meta$version)
-## [1] '1.3.7'
+## [1] '1.6.1'
 ```
 
 `magenta` primarily characterises parasite populations in terms of a genetic barcode, in which the barcode is a vector of bits representing whether the parasite possesses the major or minor allele at the loci of interest. By default the barcode used is 24 bases long. To see what this looks like, we can request for magenta to return the human population rather than the `Loggers` as the last list element.
@@ -115,7 +115,7 @@ out3 <- pipeline(EIR = 1, years = 10, N = 10000,
                  human_only_full_save = TRUE, 
                  seed = 123456789L)
 ## Seed set to 123456789
-## magenta v1.3.7
+## magenta v1.6.1
 ## Starting Stochastic Simulation for 10 years
 ```
 
@@ -145,8 +145,8 @@ i <- which.min(out3[[n]]$Infection_States %in% c(0, 5))
 out3[[n]]$Strain_barcode_vectors[i]
 ## [[1]]
 ## [[1]][[1]]
-##  [1]  TRUE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE  TRUE FALSE  TRUE
-## [13] FALSE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE  TRUE FALSE  TRUE FALSE
+##  [1] FALSE  TRUE FALSE  TRUE FALSE FALSE  TRUE  TRUE  TRUE FALSE FALSE  TRUE
+## [13] FALSE FALSE  TRUE FALSE  TRUE FALSE  TRUE FALSE  TRUE FALSE  TRUE  TRUE
 ```
 
 Above we have found the first individual who is infected and returned the barcodes for each parasite strain the individual has. For example, this individual had one parasite strain, as only one parasite barcode is returned. We can then look at the distribution of parasite strains in the population, for example, against their individual biting rate. 
@@ -167,10 +167,10 @@ With the parasite barcode information we can work out what an individual's compl
 
 m <- which.max(n_strains)
 message("Individual ", m, " has ", n_strains[m], " strains")
-## Individual 9109 has 17 strains
+## Individual 9077 has 16 strains
 un <- length(unique(out3[[n]]$Strain_barcode_vectors[[m]]))
 message("Individual ", m, " has ", un, " unique strains")
-## Individual 9109 has 16 unique strains
+## Individual 9077 has 12 unique strains
 ```
 The reason we also return the age and the detection immunity, `ID`, is that these are useful for when we want to estimate the COI in terms of what strains are likely to be observed based on their parasitaemia, which is inferred by their detection immunity, `ID`. These can be estimated using `convert_barcode_vectors` as follows, which below is used to show the COI of parsaites that have sufficiently high parasite density to be detected by microscopy if that was the only parasite strain in the infection. 
 
@@ -197,7 +197,7 @@ out4 <- pipeline(EIR = 1, years = 10, N = 10000,
                  full_save = TRUE, 
                  seed = 123456789L)
 ## Seed set to 123456789
-## magenta v1.3.7
+## magenta v1.6.1
 ## Starting Stochastic Simulation for 10 years
 names(out4[[n]])
 ## [1] "population_List"                    "populations_event_and_strains_List"
@@ -228,7 +228,7 @@ out5 <- pipeline(EIR = 1, years = 10, N = 10000,
                  full_save = TRUE, 
                  seed = 123456789L)
 ## Seed set to 123456789
-## magenta v1.3.7
+## magenta v1.6.1
 ## Starting Stochastic Simulation for 10 years
 ```
 
@@ -243,7 +243,7 @@ out6 <- pipeline(EIR = 1, years = 10, N = 10000,
                  full_save = TRUE, 
                  seed = 123456789L)
 ## Seed set to 123456789
-## magenta v1.3.7
+## magenta v1.6.1
 ## Starting Stochastic Simulation for 10 years
 ```
 
@@ -253,18 +253,18 @@ When saving summaries of the genetic information, the mean COI, % polygenomic in
 ``` r
 out6[[1]]$summary_coi
 ##       age_bin     clinical    N     mean
-## 1  (-0.001,5] Asymptomatic  140 3.807143
-## 2  (-0.001,5]     Clinical    3 1.000000
-## 3  (-0.001,5]            P    3 0.000000
-## 4  (-0.001,5]            S 2084 0.000000
-## 5      (5,15] Asymptomatic  416 2.951923
-## 6      (5,15]     Clinical    7 1.000000
-## 7      (5,15]            P   18 0.000000
-## 8      (5,15]            S 2467 0.000000
-## 9    (15,100] Asymptomatic  893 2.883539
-## 10   (15,100]     Clinical   11 1.272727
-## 11   (15,100]            P   23 0.000000
-## 12   (15,100]            S 3935 0.000000
+## 1  (-0.001,5] Asymptomatic  148 3.364865
+## 2  (-0.001,5]     Clinical    1 2.000000
+## 3  (-0.001,5]            P    6 0.000000
+## 4  (-0.001,5]            S 2043 0.000000
+## 5      (5,15] Asymptomatic  405 2.896296
+## 6      (5,15]     Clinical   10 2.100000
+## 7      (5,15]            P   28 0.000000
+## 8      (5,15]            S 2478 0.000000
+## 9    (15,100] Asymptomatic  924 2.953463
+## 10   (15,100]     Clinical   16 1.937500
+## 11   (15,100]            P   34 0.000000
+## 12   (15,100]            S 3907 0.000000
 ```
 
 We can then plot the population mean COI over time as follows, using the last 100 values after an approximate burnin period:
@@ -301,7 +301,7 @@ out7 <- pipeline(EIR = 1, years = 10, N = 10000,
                  full_save = TRUE, 
                  seed = 123456789L)
 ## Seed set to 123456789
-## magenta v1.3.7
+## magenta v1.6.1
 ## Starting Stochastic Simulation for 10 years
 ```
 
@@ -329,17 +329,17 @@ out8 <- pipeline(EIR = 1, years = 10, N = 10000,
                  full_save = TRUE, 
                  seed = 123456789L)
 ## Seed set to 123456789
-## magenta v1.3.7
+## magenta v1.6.1
 ## Starting Stochastic Simulation for 10 years
 
 out8[[1]]$summary_coi
 ##      age_bin     clinical   N     mean
-## 1 (-0.001,5] Asymptomatic 140 3.807143
-## 2 (-0.001,5]     Clinical   3 1.000000
-## 3     (5,15] Asymptomatic 416 2.951923
-## 4     (5,15]     Clinical   7 1.000000
-## 5   (15,100] Asymptomatic 893 2.883539
-## 6   (15,100]     Clinical  11 1.272727
+## 1 (-0.001,5] Asymptomatic 148 3.364865
+## 2 (-0.001,5]     Clinical   1 2.000000
+## 3     (5,15] Asymptomatic 405 2.896296
+## 4     (5,15]     Clinical  10 2.100000
+## 5   (15,100] Asymptomatic 924 2.953463
+## 6   (15,100]     Clinical  16 1.937500
 ```
 
 The next is by providing your own update function as `update_save_func`. Have a look at the code for `update_saves` to see the style required. 
@@ -358,7 +358,7 @@ out9 <- pipeline(EIR = 4, years = 20, N = 10000,
                  update_length = 30, 
                  seed = 123456789L)
 ## Seed set to 123456789
-## magenta v1.3.7
+## magenta v1.6.1
 ## 
 ## Running Deterministic Model for 20 years
 ## Starting Stochastic Simulation for 20 years
@@ -390,7 +390,7 @@ out10 <- pipeline(EIR = 1,
                  full_save = TRUE, 
                  seed = 123456789L)
 ## Seed set to 123456789
-## magenta v1.3.7
+## magenta v1.6.1
 ## Starting Stochastic Simulation for 25 years
 ```
 
@@ -423,7 +423,7 @@ out11 <- pipeline(EIR = 1,
                  full_save = TRUE, 
                  seed = 123456789L)
 ## Seed set to 123456789
-## magenta v1.3.7
+## magenta v1.6.1
 ## Starting Stochastic Simulation for 25 years
 
 pos <- 1:(length(out11) - 1)
@@ -492,9 +492,7 @@ out12 <- pipeline(
   summary_saves_only = FALSE,
 )
 ## Seed set to 693175740
-## magenta v1.3.7
-## Requested: Kinshasa, Democratic Republic of the Congo
-## Returned: Kinshasa, Democratic Republic of the Congo
+## magenta v1.6.1
 ## Requested: Kinshasa, Democratic Republic of the Congo
 ## Returned: Kinshasa, Democratic Republic of the Congo
 ## 
@@ -546,7 +544,7 @@ out13 <- pipeline(EIR = 1,
                   full_save = TRUE, 
                   seed = 123456789L)
 ## Seed set to 123456789
-## magenta v1.3.7
+## magenta v1.6.1
 ## Set Up Grab
 
 names(out13)
@@ -666,8 +664,8 @@ We can then work out how many parasites have been allocated in the simulation to
 
 last_infected <- tail(strains,1)[[1]]
 magenta:::convert_ibd_barcode(last_infected[[length(last_infected)]], nl = 24)
-##  [1] 607 607 607 607 607 607 607 607 607 607 607 607 607 607 607 607 607 607 607
-## [20] 607 607 607 607 607
+##  [1] 593 593 593 593 593 593 593 593 593 593 593 593 593 593 593 593 593 593 593
+## [20] 593 593 593 593 593
 ```
 
 Clearly `2^20` will be plenty, even if we add in substantial importation, with importation in the IBD model importing the next integer barcode, i.e. `rep(608, 24)`. Just remember you need to factor in both the rate of importation, the length of the simulation and the size of the population. We can do the same check at the end of the simulation to make sure we allocated sufficient bits. 
@@ -690,7 +688,7 @@ out14 <- pipeline(EIR = 1,
                   full_save = TRUE, 
                   seed = 123456789L)
 ## Seed set to 123456789
-## magenta v1.3.7
+## magenta v1.6.1
 ## Starting Stochastic Simulation for 10 years
 
 l <- length(out14)
@@ -703,7 +701,7 @@ converted_barcodes <- lapply(strains[infected], function(x) {
 
 max(unlist(converted_barcodes))
 
-## [1] 9026
+## [1] 12528
 ```
 
 Definitely plenty.
@@ -714,16 +712,17 @@ As when simulating normal barcodes, a summary of the genetics is made at each up
 ``` r
 out14[[1]]$summary_ibd
 ##       age_bin     clinical  N         mean
-## 1  (-0.001,5] Asymptomatic 14 0.0001123091
-## 2  (-0.001,5]     Clinical  1 0.0062893082
-## 3  (-0.001,5]            P  0          NaN
-## 4  (-0.001,5]            S  0          NaN
-## 5      (5,15] Asymptomatic 27 0.0001946059
-## 6      (5,15]     Clinical  1 0.0018343816
+## 1  (-0.001,5] Asymptomatic 17 0.0003699593
+## 2  (-0.001,5]            P  0          NaN
+## 3  (-0.001,5]            S  0          NaN
+## 4      (5,15] Asymptomatic 32 0.0004559345
+## 5      (5,15]     Clinical  1 0.0000000000
+## 6      (5,15]            P  0          NaN
 ## 7      (5,15]            S  0          NaN
-## 8    (15,100] Asymptomatic 62 0.0002600948
-## 9    (15,100]            P  0          NaN
-## 10   (15,100]            S  0          NaN
+## 8    (15,100] Asymptomatic 58 0.0002688318
+## 9    (15,100]     Clinical  1 0.0074685535
+## 10   (15,100]            P  0          NaN
+## 11   (15,100]            S  0          NaN
 ```
 
 And for iIBD:
@@ -731,17 +730,18 @@ And for iIBD:
 
 ``` r
 out14[[1]]$summary_within_ibd
-##       age_bin     clinical  N mean
-## 1  (-0.001,5] Asymptomatic  8    0
-## 2  (-0.001,5]     Clinical  0  NaN
-## 3  (-0.001,5]            P  0  NaN
-## 4  (-0.001,5]            S  0  NaN
-## 5      (5,15] Asymptomatic 19    0
-## 6      (5,15]     Clinical  0  NaN
-## 7      (5,15]            S  0  NaN
-## 8    (15,100] Asymptomatic 23    0
-## 9    (15,100]            P  0  NaN
-## 10   (15,100]            S  0  NaN
+##       age_bin     clinical  N       mean
+## 1  (-0.001,5] Asymptomatic 10 0.00000000
+## 2  (-0.001,5]            P  0        NaN
+## 3  (-0.001,5]            S  0        NaN
+## 4      (5,15] Asymptomatic 22 0.04924242
+## 5      (5,15]     Clinical  0        NaN
+## 6      (5,15]            P  0        NaN
+## 7      (5,15]            S  0        NaN
+## 8    (15,100] Asymptomatic 25 0.00000000
+## 9    (15,100]     Clinical  0        NaN
+## 10   (15,100]            P  0        NaN
+## 11   (15,100]            S  0        NaN
 ```
 
 Note how the denominator is different between the two measures. This is because iIBD is the comparison of IBD (same integer at a given locus) of the strains within an individual. Thus if an individual is only infected with one parasite strain then iIBD can not be calculated and these individuals are not included. 
