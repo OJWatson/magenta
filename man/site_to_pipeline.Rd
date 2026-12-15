@@ -59,7 +59,7 @@ calibrated EIR without its own fitting.
     malariasimulation realises from the site's net distributions, which is
     lower than the site's stated use when there are several distributions a
     year (the site's EIR is calibrated at the realised use). Without
-    distributions in the site it is the site's use. \code{irs_cov} the site's IRS coverage times \code{irs_scale} (0.75, the
+    distributions in the site it is the site's use. \code{irs_cov} is the site's IRS coverage times \code{irs_scale} (0.75, the
     adjustment malariasimulation runs apply), and \code{ft} from
     \code{\link{site_ft}} with \code{drug_list}. Years missing from the site
     are 0.
@@ -74,7 +74,7 @@ calibrated EIR without its own fitting.
     (\code{ITN_interval}) chosen so that the mean efficacy equals that of the
     nets in use in malariasimulation, averaged over the site years. Without
     distributions in the site the net life is the site's retention half-life,
-    or 3 years without that.
+    or 3 years if the site has none.
   \item Vectors: \code{Q0}, \code{bites_Bed}, \code{bites_Indoors} and
     \code{mu0} are the species means (weighted by \code{prop}) of \code{Q0},
     \code{phi_bednets}, \code{phi_indoors} and \code{mum}.

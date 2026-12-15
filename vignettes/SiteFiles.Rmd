@@ -82,21 +82,21 @@ fully effective in malariasimulation.
 
 The site gives net use each year, and malariasimulation runs turn it into net
 distributions, four rounds a year, with `netz`. malariasimulation then tracks
-each net from its distribution: it is kept for about the retention half-life
-(825 days in Busia urban) and its insecticide decays as `exp(-t / gamman)`. The
-conversion assumes the whole stock of nets is renewed at every round, while
-malariasimulation loses each net on its own clock, so malariasimulation never
-reaches the site's use: in Busia urban it averages 0.28 over 2000-2024 against
-the site's 0.42. The site's EIR was calibrated in malariasimulation at that
-lower use, so `site_to_pipeline()` sets `itn_cov` to the use malariasimulation
-realises (shown below), not to the site's use.
+each net from its distribution: nets are lost with the site's retention
+half-life (825 days in Busia urban) and their insecticide decays as
+`exp(-t / gamman)`. `netz` sizes each round as if it renewed the whole stock of
+nets, but malariasimulation loses each net on its own clock, so net use in
+malariasimulation never reaches the site's use: in Busia urban it averages 0.28
+over 2000-2024 against the site's 0.42. The site's EIR was calibrated in
+malariasimulation at this lower use, so `site_to_pipeline()` sets `itn_cov` to
+the use malariasimulation realises (shown below), not to the site's use.
 
 `magenta` has a single net efficacy at each time, so `site_to_pipeline()` uses
 the `"constant"` ITN decay clock (`itn_decay_clock` in
-`model_param_list_create()`), which holds efficacy at its mean over a net life
-of `ITN_interval`, with a half-life of `gamman * log(2)`. The net life is chosen
-so that this mean equals that of the nets in use in malariasimulation (845 days
-in Busia urban).
+`model_param_list_create()`). This holds efficacy at its mean over a net life
+of `ITN_interval` days, with the insecticide's half-life `gamman * log(2)`. The
+net life is chosen so that this mean equals the mean efficacy of the nets in use
+in malariasimulation (845 days in Busia urban).
 
 ## Comparison with malariasimulation
 
@@ -262,7 +262,7 @@ incidence and prevalence little. Both models are well below the site file's
 PfPR2-10 in Busia urban (0.73), which comes from the site's calibration or how
 these runs differ from foresite's, not from `magenta`.
 
-After 2000 interventions come in, and some are encoded differently in the two
+From 2000 interventions come in, and some are set up differently in the two
 models:
 
 * bed nets: malariasimulation gives each person a net at a distribution and
@@ -289,12 +289,12 @@ Even so, the models stay close. In Busia urban PfPR2-10 in `magenta` is on
 average 5% above malariasimulation over 2000-2011 and 4% above over 2012-2024,
 and all ages clinical incidence is 4-6% above malariasimulation run with
 exponential ages. The exception is 2023-2024, when the PBO nets and RTS,S lower
-malariasimulation but not `magenta` (PfPR2-10 0.22 against 0.19 in 2024, and
-under 5 incidence 0.61 against 0.35). In Nyandarua rural `magenta` is about 8%
-below malariasimulation in PfPR2-10 throughout, from 2000 on, and its clinical
-incidence is 6% below over 2000-2011 and 16% below over 2012-2024. With
-prevalence around 1-2% this is within a few cases per thousand, and three seeds
-cannot tell how much of it is noise.
+malariasimulation but not `magenta` (in 2024 PfPR2-10 is 0.22 in `magenta`
+against 0.19, and under 5 incidence 0.61 against 0.35). In Nyandarua rural
+`magenta` is about 8% below malariasimulation in PfPR2-10 from 2000 on, and its
+clinical incidence is 6% below over 2000-2011 and 16% below over 2012-2024.
+Prevalence there is only 1-2%, so these are small absolute differences, and
+three seeds cannot tell how much of them is noise.
 
 ### Over time
 

@@ -526,9 +526,9 @@ points(2000:2015, map_prev)
 
 The above is similar to how the model fitting simulations were laid out and it gives the user a chance to check that the parameter sets being used are the correct parameters. However, you can use `use_historic_interventions` as `TRUE` and provide the year range and `pipeline` will conduct the above parameter searching for you.
 
-This is not a fit: only the EIR is set, from the 2000 prevalence. Here the run matches the Malaria Atlas Project estimates until nets come in from 2007 and falls with them, but from 2011 the estimates keep falling while the run levels off, ending about 0.1 above them. Elsewhere the same set-up can fall well below the estimates (e.g. Kinshasa, where the default nets, with no resistance and always less than a year old, take prevalence far lower) or trail them (where prevalence fell before the shipped net coverage rises). For a place with a site file, `site_to_pipeline()` gives net coverage and efficacy that are closer to what was calibrated.
+This is not a fit: only the EIR is set, from the 2000 prevalence. Here the run matches the Malaria Atlas Project estimates until nets come in from 2007 and falls with them, but from 2011 the estimates keep falling while the run levels off, ending about 0.1 above them. Elsewhere the same set-up can fall well below the estimates (e.g. Kinshasa, where the default nets, with no resistance and always less than a year old, take prevalence much lower) or lag behind them (where prevalence fell before the shipped net coverage rose). For a place with a site file, `site_to_pipeline()` gives net coverage and efficacy that are closer to what was calibrated.
 
-As an aside, `magenta` has a multitude of little helped functions like `microscopy_detected` that are not exported currently, due to their use in mainly assisting downstream analysis rather than being for simulation directly. 
+As an aside, `magenta` has a multitude of little helper functions like `microscopy_detected` that are not exported currently, due to their use in mainly assisting downstream analysis rather than being for simulation directly. 
 
 ### IBD Simulations
 
